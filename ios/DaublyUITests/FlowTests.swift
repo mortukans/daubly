@@ -1,0 +1,121 @@
+import XCTest
+
+/// Walks the main paths with demo data and without ads.
+final class FlowTests: XCTestCase {
+    override func setUp() { continueAfterFailure = false }
+
+    @MainActor
+    private func launch(_ arguments: [String]) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-noAds"] + arguments
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    func testOnboardingPaintsThreeAreas() {
+        let app = launch(["-forceFree", "-settings.onboarded", "NO"])
+        let start: XCUIElement = app.buttons["tryIt"]
+        XCTAssertTrue(start.waitForExistence(timeout: 20))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: start)
+        XCTAssertEqual(XCTWaiter().wait(for: [ready], timeout: 20), .completed)
+        start.tap()
+        // Strokes across the whole picture hit the glowing areas wherever they are.
+        let canvas: XCUIElement = app.descendants(matching: .any)["onboardingCanvas"].firstMatch
+        XCTAssertTrue(canvas.waitForExistence(timeout: 5))
+        let look: XCUIElement = app.buttons["lookAround"]
+        for step in 1 ... 9 where !look.exists {
+            let y: CGFloat = CGFloat(step) / 10
+            canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: y)).press(forDuration: 0.12, thenDragTo: canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: y)))
+        }
+        XCTAssertTrue(look.waitForExistence(timeout: 10))
+        look.tap()
+        XCTAssertTrue(app.buttons["newFromPhoto"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testPaintingAndComingBack() {
+        let app = launch(["-demoData", "-skipOnboarding", "-forceFree"])
+        let card: XCUIElement = app.descendants(matching: .any)["painting"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 60))
+        card.tap()
+        let tips: XCUIElement = app.buttons["closeTips"]
+        if tips.waitForExistence(timeout: 8) { tips.tap() }
+        let canvas: XCUIElement = app.descendants(matching: .any)["canvas"].firstMatch
+        XCTAssertTrue(canvas.waitForExistence(timeout: 10))
+        let pot: XCUIElement = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'pot_' AND isSelected == true")).firstMatch
+        XCTAssertTrue(pot.waitForExistence(timeout: 5))
+        let before: String = pot.value as? String ?? ""
+        for step in 2 ... 8 {
+            let y: CGFloat = 0.12 + CGFloat(step) * 0.06
+            canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: y)).press(forDuration: 0.12, thenDragTo: canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: y)))
+        }
+        XCTAssertNotEqual(pot.value as? String ?? "", before, "dragging over the canvas should have painted something")
+        app.buttons["back"].tap()
+        XCTAssertTrue(app.buttons["newFromPhoto"].waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testHintsRunOutAndOfferAWay() {
+        let app = launch(["-demoData", "-skipOnboarding", "-forceFree", "-screen", "easel"])
+        let hint: XCUIElement = app.descendants(matching: .any)["hint"].firstMatch
+        XCTAssertTrue(hint.waitForExistence(timeout: 60))
+        // Another color each time, because asking twice for the same area is free.
+        for number in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {
+            if app.buttons["Close"].exists { break }
+            let pot: XCUIElement = app.descendants(matching: .any)["pot_\(number)"].firstMatch
+            if pot.exists && pot.isHittable { pot.tap() }
+            hint.tap()
+        }
+        XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testStudioMakesACanvas() {
+        let app = launch(["-demoData", "-skipOnboarding", "-forcePro", "-screen", "studio"])
+        let start: XCUIElement = app.buttons["startPainting"]
+        XCTAssertTrue(start.waitForExistence(timeout: 60))
+        // Debug builds convert slowly.
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: start)
+        XCTAssertEqual(XCTWaiter().wait(for: [ready], timeout: 120), .completed)
+    }
+
+    @MainActor
+    func testPrintKitNeedsProOrAnAd() {
+        let app = launch(["-demoData", "-skipOnboarding", "-forceFree", "-screen", "printKit"])
+        let make: XCUIElement = app.buttons["makePDF"]
+        XCTAssertTrue(make.waitForExistence(timeout: 60))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: make)
+        XCTAssertEqual(XCTWaiter().wait(for: [ready], timeout: 20), .completed)
+        make.tap()
+        XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testPrintKitOpensFromTheEasel() {
+        let app = launch(["-demoData", "-skipOnboarding", "-forceFree"])
+        let card: XCUIElement = app.descendants(matching: .any)["painting"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 60))
+        card.tap()
+        let tips: XCUIElement = app.buttons["closeTips"]
+        if tips.waitForExistence(timeout: 8) { tips.tap() }
+        let kit: XCUIElement = app.buttons["printKit"].firstMatch
+        XCTAssertTrue(kit.waitForExistence(timeout: 10))
+        kit.tap()
+        XCTAssertTrue(app.buttons["makePDF"].waitForExistence(timeout: 10))
+        app.buttons["back"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["canvas"].firstMatch.waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testPaywallClosesAtOnce() {
+        let app = launch(["-demoData", "-skipOnboarding", "-forceFree"])
+        XCTAssertTrue(app.buttons["newFromPhoto"].waitForExistence(timeout: 60))
+        app.buttons["Settings"].tap()
+        app.buttons["proCard"].tap()
+        let close: XCUIElement = app.buttons["closePaywall"]
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        close.tap()
+        XCTAssertTrue(app.buttons["proCard"].waitForExistence(timeout: 5))
+    }
+}

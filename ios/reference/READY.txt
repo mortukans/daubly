@@ -1,0 +1,15 @@
+The converter is ready (23 Dec 2026).
+
+python3 /home/claude/apps/Daubly/ios/reference/convert.py IN.png OUT_PREFIX --colors 24 --detail 0.5 [--face x,y,w,h] [--mask m.png] [--progress 0.45] [--canvas]
+  -> OUT_PREFIX_lines.png, _painted.png, _progress.png, _lines.svg, .json (hex palette, region SVG paths, number positions), .daubly (file the app loads)
+Takes about 15 s with pictures, needs numpy, Pillow and cc. `--help` explains every option. Call it, please do not edit it.
+
+What pictures convert best (for the built-in shelf): one clear subject, 0.8 to 1.4 proportions, clean light and shadow shapes, strong value steps,
+no film grain, no thin lines below 8 px at 1,000 px (they vanish or break into beads), soft gradients are fine (they become bands). Input of 1,400 px or more on the long edge.
+Give me the pictures as design/assets/pictures/<id>.png, ids in snake_case. I make the .daubly files from them with 16 to 24 colours and 150 to 600 regions.
+JSON coordinates are in picture pixels (long edge 1,000). In the app 1 px is about 0.39 pt at zoom 1.
+Paint numbers run from the lightest to the darkest colour.
+
+The painted look with your reliefs exactly as the app draws it (flat paint, brush relief along each shape, weave):
+python3 -c "import sys; sys.path.insert(0,'/home/claude/apps/Daubly/ios/reference'); import daubly_ref as d, surface, numpy as np; from PIL import Image; r=d.convert(np.array(Image.open(sys.argv[1]).convert('RGBA')),20,0.45); surface.painted(r).save(sys.argv[2])" in.jpg out.png
+surface.painted(r, regions={0,5,9}) paints only those regions, the rest stays raw linen. Tried with lemon_branch: looks lovely, keep that style.

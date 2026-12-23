@@ -1,0 +1,137 @@
+# XcodeGen project. Run `make generate` (or `xcodegen generate`) and open Daubly.xcodeproj.
+name: Daubly
+options:
+  bundleIdPrefix: com.daubly
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+  deploymentTarget:
+    iOS: "17.0"
+  # Adds de, fr, es, lv and pl to the project regions. XcodeGen only finds regions through .lproj folders.
+  postGenCommand: python3 tools/set_regions.py Daubly.xcodeproj/project.pbxproj
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""   # TODO(owner): Apple Team ID
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    # Colours and images are named in Theme.swift. Generated symbols would clash with nothing but confuse everybody.
+    ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS: NO
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+
+packages:
+  DaublyCore:
+    path: Core
+  GoogleMobileAds:
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads.git
+    from: 13.4.0
+  GoogleUserMessagingPlatform:
+    url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git
+    from: 3.0.0
+
+fileGroups:
+  - StoreKit
+
+targets:
+  Daubly:
+    type: application
+    platform: iOS
+    sources:
+      - path: Daubly
+    dependencies:
+      - package: DaublyCore
+      - package: GoogleMobileAds
+        product: GoogleMobileAds
+      - package: GoogleUserMessagingPlatform
+        product: GoogleUserMessagingPlatform
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.daubly.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: Cobalt
+        ENABLE_PREVIEWS: YES
+        OTHER_LDFLAGS: $(inherited) -ObjC
+      configs:
+        Debug:
+          # Unit tests run inside the app and use its copy of DaublyCore, so nothing may be stripped.
+          DEAD_CODE_STRIPPING: NO
+    info:
+      path: Daubly/Info.plist
+      properties:
+        CFBundleDisplayName: Daubly
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, de, fr, es, lv, pl]
+        UILaunchScreen:
+          UIColorName: Wall
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIAppFonts:
+          - Unbounded_500Medium.ttf
+          - Unbounded_600SemiBold.ttf
+          - Unbounded_700Bold.ttf
+        ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryAddUsageDescription: Daubly saves your finished pictures and time-lapse videos to your photo library.
+        NSUserTrackingUsageDescription: Your choice helps show ads that fit you and keeps the free version going. Your photos and paintings are never shared.
+        # Google's public TEST app id. TODO(owner): replace with the AdMob app id before release.
+        GADApplicationIdentifier: ca-app-pub-3940256099942544~1458002511
+        # TODO(dev): paste Google's full current list from
+        # https://developers.google.com/admob/ios/quick-start (section "Update your Info.plist").
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
+
+  DaublyTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DaublyTests
+    dependencies:
+      - target: Daubly
+      # Only for the module. Linking it here as well would load every type twice.
+      - package: DaublyCore
+        link: false
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.daubly.app.tests
+
+  DaublyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: DaublyUITests
+    dependencies:
+      - target: Daubly
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.daubly.app.uitests
+
+schemes:
+  Daubly:
+    build:
+      targets:
+        Daubly: all
+        DaublyTests: [test]
+        DaublyUITests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: StoreKit/Products.storekit
+    test:
+      config: Debug
+      targets:
+        - package: DaublyCore/DaublyCoreTests
+        - name: DaublyTests
+        - name: DaublyUITests
+    archive:
+      config: Release

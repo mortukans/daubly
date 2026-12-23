@@ -12,20 +12,21 @@ RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in 
 newsim() { UDID=""; local n=$1; shift; for t in "$@"; do UDID=$(xcrun simctl create "Daubly-$n-$$" "com.apple.CoreSimulator.SimDeviceType.$t" "$RT" 2>/dev/null) && { echo "$n: $t $RT" >> "$OUT/devices.txt"; break; }; done
   [ -n "$UDID" ] || { echo "no simulator $n"; exit 1; }; SIMS+=("$UDID"); xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b >/dev/null; xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100; }
 RC=0; CORE=""
-if has core; then ( swift test --package-path Core > "$OUT/core.txt" 2>&1; echo "core exit $?" >> "$OUT/core.txt" ) & CORE=$!; fi
+if has core; then ( swift test -c release -Xswiftc -enable-testing --package-path Core > "$OUT/core.txt" 2>&1; echo "core exit $?" >> "$OUT/core.txt" ) & CORE=$!; fi
 if [ "$PART" != "+core+" ]; then
   stamp build; xcodegen generate || exit 1
   XC=(-project Daubly.xcodeproj -scheme Daubly -derivedDataPath "$DERIVED_DATA" -clonedSourcePackagesDirPath "$PACKAGES_DIR" CODE_SIGNING_ALLOWED=NO -IDEBuildingContinueBuildingAfterErrors=YES)
-  xcodebuild build-for-testing "${XC[@]}" -destination "id=$SIMULATOR_ID" > "$OUT/build.txt" 2>&1
+  xcodebuild build-for-testing "${XC[@]}" SWIFT_OPTIMIZATION_LEVEL=-O -destination "id=$SIMULATOR_ID" > "$OUT/build.txt" 2>&1
   grep -E "error:|warning:" "$OUT/build.txt" | sort -u > "$OUT/problems.txt"; grep "error:" "$OUT/problems.txt" | head -80
   cp Daubly.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved "$OUT/" 2>/dev/null
   if ! grep -qF "** TEST BUILD SUCCEEDED **" "$OUT/build.txt"; then tail -30 "$OUT/build.txt"; [ -n "$CORE" ] && wait $CORE; exit 1; fi
   APP="$DERIVED_DATA/Build/Products/Debug-iphonesimulator/Daubly.app"
-  if has unit || has flow || has shots; then newsim main iPhone-17-Pro iPhone-16-Pro; MAIN=$UDID; fi
+  if has unit || has flow || has shots || has dark; then newsim main iPhone-17-Pro iPhone-16-Pro; MAIN=$UDID; fi
   t() { stamp "$1"; xcodebuild test-without-building "${XC[@]}" -destination "id=$MAIN" -parallel-testing-enabled NO "-only-testing:$2" -resultBundlePath "$OUT/$1.xcresult" > "$OUT/$1.txt" 2>&1 || RC=1
     grep -E "Test [Cc]ase.*(passed|failed)|error:|Executed" "$OUT/$1.txt" | tee "$OUT/$1-summary.txt"
     mkdir -p "$OUT/$1"; xcrun xcresulttool export attachments --path "$OUT/$1.xcresult" --output-path "$OUT/$1" >/dev/null 2>&1; rm -rf "$OUT/$1.xcresult"; }
-  has unit && t unit DaublyTests; has flow && t flow DaublyUITests/FlowTests; has shots && t shots DaublyUITests/StoreScreenshotTests
+  has unit && t unit DaublyTests; has flow && t flow DaublyUITests/FlowTests; if has shots; then t shots DaublyUITests/StoreScreenshotTests/testLightScreens; fi
+  if has dark; then xcrun simctl ui "$MAIN" appearance dark; t dark DaublyUITests/StoreScreenshotTests/testDarkScreens; fi
   if has variants; then
     shot() { xcrun simctl terminate "$UDID" com.daubly.app >/dev/null 2>&1; xcrun simctl launch "$UDID" com.daubly.app -demoData -skipOnboarding -noAds -forceFree -screen "$2" "${@:4}" >/dev/null; sleep "$3"; xcrun simctl io "$UDID" screenshot "$1" >/dev/null 2>&1; }
     main() { mkdir -p "$1"; for s in onboarding gallery crop studio easel finished printKit paywall settings limit pictures; do w=9; [ $s = studio ] && w=25; shot "$1/$s.png" $s $w; done; }

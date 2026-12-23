@@ -25,7 +25,7 @@ struct PaywallView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     heroPicture
-                    VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 15) {
                         Text("Every photo a painting")
                             .displayFont(26, .bold, relativeTo: .largeTitle)
                             .foregroundStyle(Theme.ink)
@@ -56,9 +56,9 @@ struct PaywallView: View {
     private var heroPicture: some View {
         ZStack {
             StudioWall()
-            Image("illus_pro").resizable().scaledToFit().padding(.top, 44)
+            Image("illus_pro").resizable().scaledToFit().padding(.top, 30)
         }
-        .frame(height: 300)
+        .frame(height: 290)
         .clipped()
         .overlay {
             LinearGradient(
@@ -71,7 +71,7 @@ struct PaywallView: View {
     }
 
     private var benefits: some View {
-        VStack(alignment: .leading, spacing: 13) {
+        VStack(alignment: .leading, spacing: 5) {
             BenefitRow(icon: "photo_add", text: "As many of your photos as you like")
             BenefitRow(icon: "colours", text: "Up to 40 colors and the finest detail")
             BenefitRow(icon: "print", text: "Print kits for painting with real paint")
@@ -96,7 +96,7 @@ struct PaywallView: View {
             .frame(maxWidth: .infinity, minHeight: 140)
             .card()
         } else {
-            VStack(spacing: 10) {
+            VStack(spacing: 8) {
                 if let product = store.yearly {
                     PlanRow(title: "Yearly", price: "\(product.displayPrice) per year", note: yearlyNote, isOn: plan == .yearly) { plan = .yearly }
                 }
@@ -149,7 +149,7 @@ struct PaywallView: View {
     }
 
     private var purchase: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 8) {
             Button { buy() } label: {
                 if isBuying { ProgressView().tint(Theme.onCobalt) } else { ButtonLabel(title: buttonTitle) }
             }
@@ -240,8 +240,8 @@ private struct PlanRow: View {
                     .multilineTextAlignment(.trailing)
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .frame(minHeight: 60)
+            .padding(.vertical, 8)
+            .frame(minHeight: 48)
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous)

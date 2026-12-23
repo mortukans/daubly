@@ -19,7 +19,7 @@ struct CropView: View {
             .padding(.bottom, 8)
             CropCanvas(model: model)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .padding(.horizontal, 12)
+                .padding(.horizontal, Theme.margin)
             controls
         }
         .onChange(of: item) { _, chosen in
@@ -37,7 +37,7 @@ struct CropView: View {
                         ShapeChip(shape: shape, isOn: model.box.shape == shape) { model.box.select(shape) }
                     }
                 }
-                .padding(.horizontal, 12)
+                .padding(.horizontal, Theme.margin)
             }
             Text("Come close. A face or a pet that fills the frame turns out best.")
                 .font(.body)
@@ -50,7 +50,7 @@ struct CropView: View {
                     .accessibilityIdentifier("toStudio")
                 Text("Your photo stays on this iPhone").font(.footnote).foregroundStyle(Theme.inkSoft)
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Theme.margin)
         }
         .padding(.top, 18)
         .padding(.bottom, 14)

@@ -159,11 +159,24 @@ final class TimeLapseWriter: @unchecked Sendable {
         context.fill(outer)
         context.restoreGState()
         guard let frame = request.frame else { return }
-        context.saveGState()
-        context.translateBy(x: outer.minX, y: outer.minY)
-        context.scaleBy(x: zoom, y: zoom)
-        frame.draw(in: CGRect(x: 0, y: 0, width: outer.width / zoom, height: outer.height / zoom))
-        context.restoreGState()
+        Self.drawSlices(of: frame, in: outer, cap: 24 * zoom)
+    }
+
+    /// The nine parts of the moulding one by one. A resizable `UIImage` tears when it is drawn into a scaled context.
+    private static func drawSlices(of frame: UIImage, in outer: CGRect, cap: CGFloat) {
+        guard let source = frame.cgImage else { return }
+        let width = CGFloat(source.width), height = CGFloat(source.height), inset: CGFloat = 24 * frame.scale
+        let fromX: [CGFloat] = [0, inset, width - inset, width], fromY: [CGFloat] = [0, inset, height - inset, height]
+        // Whole pixels, so that no hairline shows between two parts.
+        let toX: [CGFloat] = [outer.minX, outer.minX + cap, outer.maxX - cap, outer.maxX].map { $0.rounded() }
+        let toY: [CGFloat] = [outer.minY, outer.minY + cap, outer.maxY - cap, outer.maxY].map { $0.rounded() }
+        for row in 0 ..< 3 {
+            for column in 0 ..< 3 where row != 1 || column != 1 {
+                let part = CGRect(x: fromX[column], y: fromY[row], width: fromX[column + 1] - fromX[column], height: fromY[row + 1] - fromY[row])
+                let target = CGRect(x: toX[column], y: toY[row], width: toX[column + 1] - toX[column], height: toY[row + 1] - toY[row])
+                if let slice = source.cropping(to: part) { UIImage(cgImage: slice).draw(in: target) }
+            }
+        }
     }
 
     /// Bottom right, like a signature.

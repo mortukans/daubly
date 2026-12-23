@@ -104,7 +104,8 @@ final class PipelineTests: XCTestCase {
         let settings = ConversionSettings(colorCount: 20, detail: 0.7, longEdge: 240)
         let canvas = ConversionPipeline.convert(ConversionPipeline.prepare(try image(file), settings: settings), mask: nil, settings: settings) { _ in }
         let labs = canvas.palette.map { ColorMath.lab($0) }
-        for i in 1..<labs.count { XCTAssertGreaterThanOrEqual(labs[i - 1].l + 0.004, labs[i].l) }
+        // Engine and reference sort before the colours are fitted into sRGB. Fitting a strong colour can move its lightness by about 0.015.
+        for i in 1..<labs.count { XCTAssertGreaterThanOrEqual(labs[i - 1].l + 0.02, labs[i].l) }
         XCTAssertEqual(Set(canvas.palette).count, canvas.palette.count)
         XCTAssertEqual(Set(canvas.regionColors.map { Int($0) }), Set(0..<canvas.palette.count))
     }

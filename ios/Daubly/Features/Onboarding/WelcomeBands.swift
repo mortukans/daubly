@@ -17,7 +17,8 @@ struct WelcomeBands: View {
                 layer(picture.imageName, size).mask { BristleBand(seam: paintSeam) }
                 layer(picture.photoName, size).mask { PhotoBand(seam: photoSeam) }
                 SeamLine(seam: photoSeam).stroke(Color.white, lineWidth: 3)
-                brush.position(x: size.width * (paintSeam + 0.115), y: size.height * 0.45)
+                // The tip touches the seam at 60 % of the height, the handle leans to the right.
+                brush.rotationEffect(.degrees(20)).position(x: size.width * (paintSeam - 0.01) + 19, y: size.height * 0.6 - 52)
                 labels(size).opacity(Double(1 - 3 * wipe))
             }
             .frame(width: size.width, height: size.height)
@@ -105,8 +106,12 @@ private struct BristleBand: Shape {
 
     /// How far each bristle reached, as a share of the width. Uneven on purpose, the same every time.
     private static let bristles: [CGFloat] = [
-        0.012, -0.018, 0.021, -0.006, 0.016, -0.024, 0.008, -0.013, 0.026, -0.009, 0.014, -0.021, 0.019, -0.004, 0.023, -0.016, 0.006, -0.026, 0.017, -0.011,
-        0.024, -0.007, 0.013, -0.02, 0.01, -0.015, 0.022, -0.005, 0.018, -0.023, 0.009, -0.012
+        -0.0048, 0.0077, 0.0006, 0.0129, 0.0046, 0.0152, 0.0054, 0.0121, 0.0005, 0.0065, -0.0042, 0.0015, -0.0075, 0.006, -0.004, 0.0051,
+        -0.0045, 0.0104, -0.0046, 0.0052, -0.0106, -0.0016, -0.0152, -0.0049, -0.0143, -0.0066, -0.0133, 0.0017, -0.0062, 0.0079, -0.0011, 0.0134,
+        0.0041, 0.0139, 0.0064, 0.0119, -0.0015, 0.0078, -0.0046, 0.0047, -0.0077, 0.0027, -0.0084, 0.007, -0.0029, 0.0083, -0.0038, 0.0089,
+        -0.0079, 0.0012, -0.0144, -0.0048, -0.0154, -0.0034, -0.0135, -0.0018, -0.0075, 0.0062, -0.0038, 0.013, 0.0015, 0.0152, 0.0035, 0.0152,
+        0.0005, 0.0095, -0.0062, 0.0075, -0.0075, 0.0044, -0.005, 0.0063, -0.0058, 0.0103, -0.0053, 0.0063, -0.0048, 0.0048, -0.0076, -0.0017,
+        -0.0132, -0.0068, -0.0136, -0.0017, -0.0099, 0.0017, -0.0039, 0.0128, 0.0046, 0.0154, 0.0045, 0.0177, 0.0005, 0.0133, -0.0017, 0.0057
     ]
 
     func path(in rect: CGRect) -> Path {

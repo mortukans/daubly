@@ -114,7 +114,7 @@ struct OnboardingView: View {
         }
         .padding(.horizontal, Theme.margin)
         .padding(.bottom, 14)
-        .frame(minHeight: 120, alignment: .top)
+        .frame(minHeight: 120, alignment: model.step == .photo ? .bottom : .top)
     }
 
     private func dab(isFilled: Bool) -> some View {

@@ -74,7 +74,6 @@ final class StoreScreenshotTests: XCTestCase {
             add(attachment)
             app.terminate()
         }
-        XCUIDevice.shared.appearance = .light
     }
 
     @MainActor

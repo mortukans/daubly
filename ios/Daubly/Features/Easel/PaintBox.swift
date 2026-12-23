@@ -129,11 +129,12 @@ struct BrushSheet: View {
             Text("A brush changes the strokes of the whole picture. You can switch at any time.")
                 .font(.footnote)
                 .foregroundStyle(Theme.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .padding(Theme.margin)
         .background(Theme.wall.ignoresSafeArea())
-        .presentationDetents([.height(440)])
+        .presentationDetents([.height(470)])
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(26)
         .fullScreenCover(isPresented: $showsPaywall) { PaywallView() }

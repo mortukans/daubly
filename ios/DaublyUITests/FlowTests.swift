@@ -13,6 +13,14 @@ final class FlowTests: XCTestCase {
     }
 
     @MainActor
+    private func keepPicture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    @MainActor
     func testOnboardingPaintsThreeAreas() {
         let app = launch(["-forceFree", "-settings.onboarded", "NO"])
         let start: XCUIElement = app.buttons["tryIt"]
@@ -29,6 +37,8 @@ final class FlowTests: XCTestCase {
             canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: y)).press(forDuration: 0.12, thenDragTo: canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: y)))
         }
         XCTAssertTrue(look.waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 5)
+        keepPicture("onboarding_after_painting")
         look.tap()
         XCTAssertTrue(app.buttons["newFromPhoto"].waitForExistence(timeout: 5))
     }
@@ -51,6 +61,7 @@ final class FlowTests: XCTestCase {
             canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: y)).press(forDuration: 0.12, thenDragTo: canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: y)))
         }
         XCTAssertNotEqual(pot.value as? String ?? "", before, "dragging over the canvas should have painted something")
+        keepPicture("easel_after_painting")
         app.buttons["back"].tap()
         XCTAssertTrue(app.buttons["newFromPhoto"].waitForExistence(timeout: 10))
     }
@@ -64,7 +75,8 @@ final class FlowTests: XCTestCase {
         for number in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {
             if app.buttons["Close"].exists { break }
             let pot: XCUIElement = app.descendants(matching: .any)["pot_\(number)"].firstMatch
-            if pot.exists && pot.isHittable { pot.tap() }
+            // Pots outside of the tray have no point to tap, and asking for it fails the test.
+            if pot.exists && app.frame.contains(pot.frame) { pot.tap() }
             hint.tap()
         }
         XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))

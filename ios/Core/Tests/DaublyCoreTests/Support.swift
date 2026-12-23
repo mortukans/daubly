@@ -3,6 +3,8 @@ import XCTest
 
 /// Darwin has an old QuickDraw `Point` as well.
 typealias Point = DaublyCore.Point
+/// Same clash for the QuickDraw color of the macOS SDK.
+typealias RGBColor = DaublyCore.RGBColor
 
 enum Fixture {
     static func url(_ name: String) throws -> URL {

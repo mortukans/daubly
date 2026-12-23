@@ -6,7 +6,7 @@ on:
     inputs:
       runner:
         description: "Runner label (macos-15 when Apple Silicon runners are short, or macos-26)"
-        default: macos-15
+        default: macos-15-intel
       release_notes:
         description: What to test (shown to testers)
         required: false

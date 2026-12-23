@@ -7,7 +7,7 @@ on:
         description: 'JSON list of parts, e.g. ["core","unit","flow","shots","variants","release"]'
         default: '["core","unit"]'
       runner:
-        default: macos-15
+        default: macos-15-intel
 permissions:
   contents: read
 jobs:

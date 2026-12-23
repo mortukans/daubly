@@ -1,0 +1,9 @@
+design/
+store/
+return/
+.DS_Store
+node_modules/
+*.p8
+*.p12
+.env*
+*.ipa

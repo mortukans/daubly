@@ -1,0 +1,10 @@
+.DS_Store
+build/
+DerivedData/
+*.xcodeproj
+Daubly/Info.plist
+Core/.build/
+Core/.swiftpm/
+xcuserdata/
+*.xcuserstate
+__pycache__/

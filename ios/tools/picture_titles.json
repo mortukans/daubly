@@ -1,0 +1,122 @@
+{
+ "corgi": {
+  "en": "Corgi on the sofa",
+  "de": "Corgi auf dem Sofa",
+  "fr": "Corgi sur le canapé",
+  "es": "Corgi en el sofá",
+  "lv": "Korgijs uz dīvāna",
+  "pl": "Corgi na kanapie"
+ },
+ "harbour_dusk": {
+  "en": "Harbor at dusk",
+  "de": "Hafen am Abend",
+  "fr": "Port au crépuscule",
+  "es": "Puerto al anochecer",
+  "lv": "Osta krēslā",
+  "pl": "Port o zmierzchu"
+ },
+ "lemon_branch": {
+  "en": "Lemon branch",
+  "de": "Zitronenzweig",
+  "fr": "Branche de citronnier",
+  "es": "Rama de limonero",
+  "lv": "Citronkoka zars",
+  "pl": "Gałązka cytryny"
+ },
+ "sailboat": {
+  "en": "Sailboat",
+  "de": "Segelboot",
+  "fr": "Voilier",
+  "es": "Velero",
+  "lv": "Buru laiva",
+  "pl": "Żaglówka"
+ },
+ "bicycle_wall": {
+  "en": "Bicycle by the wall",
+  "de": "Fahrrad an der Wand",
+  "fr": "Vélo contre le mur",
+  "es": "Bicicleta junto a la pared",
+  "lv": "Velosipēds pie sienas",
+  "pl": "Rower pod ścianą"
+ },
+ "koi_pond": {
+  "en": "Koi pond",
+  "de": "Koiteich",
+  "fr": "Bassin aux carpes koï",
+  "es": "Estanque de kois",
+  "lv": "Koi dīķis",
+  "pl": "Staw z karpiami koi"
+ },
+ "fox": {
+  "en": "Autumn fox",
+  "de": "Herbstfuchs",
+  "fr": "Renard d’automne",
+  "es": "Zorro de otoño",
+  "lv": "Rudens lapsa",
+  "pl": "Jesienny lis"
+ },
+ "lighthouse": {
+  "en": "Lighthouse",
+  "de": "Leuchtturm",
+  "fr": "Phare",
+  "es": "Faro",
+  "lv": "Bāka",
+  "pl": "Latarnia morska"
+ },
+ "strawberry_bowl": {
+  "en": "Bowl of strawberries",
+  "de": "Schale mit Erdbeeren",
+  "fr": "Bol de fraises",
+  "es": "Cuenco de fresas",
+  "lv": "Zemeņu bļoda",
+  "pl": "Miska truskawek"
+ },
+ "mountain_lake": {
+  "en": "Mountain lake",
+  "de": "Bergsee",
+  "fr": "Lac de montagne",
+  "es": "Lago de montaña",
+  "lv": "Kalnu ezers",
+  "pl": "Górskie jezioro"
+ },
+ "cactus_shelf": {
+  "en": "Cactus shelf",
+  "de": "Kakteenregal",
+  "fr": "Étagère à cactus",
+  "es": "Estante de cactus",
+  "lv": "Kaktusu plaukts",
+  "pl": "Półka z kaktusami"
+ },
+ "balloon_hills": {
+  "en": "Balloons over the hills",
+  "de": "Ballons über den Hügeln",
+  "fr": "Montgolfières sur les collines",
+  "es": "Globos sobre las colinas",
+  "lv": "Gaisa baloni virs pakalniem",
+  "pl": "Balony nad wzgórzami"
+ },
+ "two_teacups": {
+  "en": "Two teacups",
+  "de": "Zwei Teetassen",
+  "fr": "Deux tasses de thé",
+  "es": "Dos tazas de té",
+  "lv": "Divas tējas tases",
+  "pl": "Dwie filiżanki"
+ },
+ "tulip_field": {
+  "en": "Tulip field",
+  "de": "Tulpenfeld",
+  "fr": "Champ de tulipes",
+  "es": "Campo de tulipanes",
+  "lv": "Tulpju lauks",
+  "pl": "Pole tulipanów"
+ },
+ "red_barn_snow": {
+  "en": "Red barn in the snow",
+  "de": "Rote Scheune im Schnee",
+  "fr": "Grange rouge sous la neige",
+  "es": "Granero rojo en la nieve",
+  "lv": "Sarkanais šķūnis sniegā",
+  "pl": "Czerwona stodoła w śniegu"
+ }
+}

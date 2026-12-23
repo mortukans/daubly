@@ -1,0 +1,211 @@
+# key (English) ¦ de ¦ fr ¦ es ¦ lv ¦ pl        (tone: de du, fr vous, es tú, lv tu, pl ty)
+%@ once ¦ %@ einmalig ¦ %@ une seule fois ¦ %@ una sola vez ¦ %@ vienreiz ¦ %@ jednorazowo
+%@ painting ¦ %@ gemalt ¦ %@ de peinture ¦ %@ pintando ¦ %@ gleznots ¦ %@ malowania
+%@ per month ¦ %@ pro Monat ¦ %@ par mois ¦ %@ al mes ¦ %@ mēnesī ¦ %@ miesięcznie
+%@ per month. Renews until cancelled. Cancel any time in your Apple account. ¦ %@ pro Monat. Verlängert sich bis zur Kündigung. Jederzeit in deinem Apple Account kündbar. ¦ %@ par mois. Renouvelé jusqu’à résiliation. Résiliable à tout moment dans votre compte Apple. ¦ %@ al mes. Se renueva hasta que canceles. Puedes cancelar cuando quieras en tu cuenta de Apple. ¦ %@ mēnesī. Atjaunojas, līdz atcel. Atcelt vari jebkurā brīdī savā Apple kontā. ¦ %@ miesięcznie. Odnawia się do chwili anulowania. Anulujesz w każdej chwili na koncie Apple.
+%@ per year ¦ %@ pro Jahr ¦ %@ par an ¦ %@ al año ¦ %@ gadā ¦ %@ rocznie
+%@ per year. Renews until cancelled. Cancel any time in your Apple account. ¦ %@ pro Jahr. Verlängert sich bis zur Kündigung. Jederzeit in deinem Apple Account kündbar. ¦ %@ par an. Renouvelé jusqu’à résiliation. Résiliable à tout moment dans votre compte Apple. ¦ %@ al año. Se renueva hasta que canceles. Puedes cancelar cuando quieras en tu cuenta de Apple. ¦ %@ gadā. Atjaunojas, līdz atcel. Atcelt vari jebkurā brīdī savā Apple kontā. ¦ %@ rocznie. Odnawia się do chwili anulowania. Anulujesz w każdej chwili na koncie Apple.
+%@, finished ¦ %@, fertig ¦ %@, terminé ¦ %@, terminado ¦ %@, pabeigts ¦ %@, ukończony
+A brush changes the strokes of the whole picture. You can switch at any time. ¦ Ein Pinsel ändert die Striche im ganzen Bild. Du kannst jederzeit wechseln. ¦ Un pinceau change les touches de tout le tableau. Vous pouvez en changer à tout moment. ¦ El pincel cambia las pinceladas de todo el cuadro. Puedes cambiarlo cuando quieras. ¦ Ota maina triepienus visā gleznā. To vari nomainīt jebkurā brīdī. ¦ Pędzel zmienia pociągnięcia w całym obrazie. Możesz go zmienić w każdej chwili.
+A wall waiting for pictures ¦ Eine Wand, die auf Bilder wartet ¦ Un mur qui attend ses tableaux ¦ Una pared que espera cuadros ¦ Siena, kas gaida gleznas ¦ Ściana czeka na obrazy
+About ¦ Über Daubly ¦ À propos ¦ Acerca de ¦ Par lietotni ¦ O aplikacji
+About %lld min ¦ Etwa %lld Min. ¦ Environ %lld min ¦ Unos %lld min ¦ Apmēram %lld min ¦ Około %lld min
+Advertisement ¦ Werbung ¦ Publicité ¦ Anuncio ¦ Reklāma ¦ Reklama
+All four brushes, hints without a limit ¦ Alle vier Pinsel, Tipps ohne Limit ¦ Les quatre pinceaux, des indices sans limite ¦ Los cuatro pinceles y pistas sin límite ¦ Visas četras otas un padomi bez ierobežojuma ¦ Wszystkie cztery pędzle, podpowiedzi bez limitu
+Allow Daubly to add photos in the Settings app. ¦ Erlaube Daubly in den Einstellungen, Fotos hinzuzufügen. ¦ Autorisez Daubly à ajouter des photos dans l’app Réglages. ¦ Permite que Daubly añada fotos en la app Ajustes. ¦ Atļauj Daubly pievienot fotoattēlus lietotnē Iestatījumi. ¦ Zezwól Daubly na dodawanie zdjęć w Ustawieniach.
+Amounts for two thin coats and mixtures of ordinary acrylics. Both are a guide: test on paper first. ¦ Mengen für zwei dünne Schichten und Mischungen aus gewöhnlichen Acrylfarben. Beides sind Richtwerte: erst auf Papier testen. ¦ Quantités pour deux couches fines et mélanges d’acryliques ordinaires. À titre indicatif : faites d’abord un essai sur papier. ¦ Cantidades para dos capas finas y mezclas de acrílicos corrientes. Son orientativas: prueba antes en papel. ¦ Daudzums divām plānām kārtām un parastu akrila krāsu maisījumi. Tas ir orientieris: vispirms izmēģini uz papīra. ¦ Ilości na dwie cienkie warstwy i mieszanki zwykłych akryli. To wskazówki: najpierw wypróbuj na papierze.
+Areas of the chosen number get a pattern as well as a color. Helps when colors look alike to you. ¦ Flächen der gewählten Nummer bekommen zusätzlich ein Muster. Das hilft, wenn Farben für dich ähnlich aussehen. ¦ Les zones du numéro choisi reçoivent aussi un motif. Utile si des couleurs se ressemblent pour vous. ¦ Las zonas del número elegido llevan también un dibujo. Ayuda si los colores te parecen iguales. ¦ Izvēlētā numura laukumi iegūst arī rakstu. Tas palīdz, ja krāsas tev šķiet līdzīgas. ¦ Pola wybranego numeru dostają też wzór. Pomaga, gdy kolory wyglądają dla ciebie podobnie.
+As many of your photos as you like ¦ So viele deiner Fotos, wie du willst ¦ Autant de photos que vous voulez ¦ Todas las fotos tuyas que quieras ¦ Tik savu fotoattēlu, cik vēlies ¦ Tyle własnych zdjęć, ile chcesz
+Back ¦ Zurück ¦ Retour ¦ Atrás ¦ Atpakaļ ¦ Wstecz
+Back to the gallery ¦ Zurück zur Galerie ¦ Retour à la galerie ¦ Volver a la galería ¦ Atpakaļ uz galeriju ¦ Wróć do galerii
+Balanced ¦ Ausgewogen ¦ Équilibré ¦ Equilibrado ¦ Līdzsvarots ¦ Wyważone
+Black frame ¦ Schwarzer Rahmen ¦ Cadre noir ¦ Marco negro ¦ Melns rāmis ¦ Czarna rama
+Blue frame ¦ Blauer Rahmen ¦ Cadre bleu ¦ Marco azul ¦ Zils rāmis ¦ Niebieska rama
+Brush sounds ¦ Pinselgeräusche ¦ Sons du pinceau ¦ Sonidos del pincel ¦ Otas skaņas ¦ Dźwięki pędzla
+Brushes ¦ Pinsel ¦ Pinceaux ¦ Pinceles ¦ Otas ¦ Pędzle
+Buy once for %@ ¦ Einmal kaufen für %@ ¦ Acheter une fois pour %@ ¦ Comprar una vez por %@ ¦ Pirkt vienreiz par %@ ¦ Kup raz za %@
+Calm ¦ Ruhig ¦ Calme ¦ Tranquilo ¦ Mierīgs ¦ Spokojne
+Calm background ¦ Ruhiger Hintergrund ¦ Fond apaisé ¦ Fondo tranquilo ¦ Mierīgs fons ¦ Spokojne tło
+Cancel ¦ Abbrechen ¦ Annuler ¦ Cancelar ¦ Atcelt ¦ Anuluj
+Canvas ¦ Leinwand ¦ Toile ¦ Lienzo ¦ Audekls ¦ Płótno
+Check your connection and try again in a minute. ¦ Prüfe deine Verbindung und versuche es in einer Minute noch einmal. ¦ Vérifiez votre connexion et réessayez dans une minute. ¦ Comprueba la conexión e inténtalo de nuevo en un minuto. ¦ Pārbaudi savienojumu un pēc minūtes mēģini vēlreiz. ¦ Sprawdź połączenie i spróbuj ponownie za minutę.
+Choose a photo ¦ Foto auswählen ¦ Choisir une photo ¦ Elegir una foto ¦ Izvēlēties fotoattēlu ¦ Wybierz zdjęcie
+Choose another photo ¦ Anderes Foto auswählen ¦ Choisir une autre photo ¦ Elegir otra foto ¦ Izvēlēties citu fotoattēlu ¦ Wybierz inne zdjęcie
+Choose pictures to delete ¦ Bilder zum Löschen auswählen ¦ Choisir des tableaux à supprimer ¦ Elegir cuadros para eliminar ¦ Izvēlēties, kuras gleznas dzēst ¦ Wybierz obrazy do usunięcia
+Choose the part to paint ¦ Ausschnitt wählen ¦ Choisissez le cadrage ¦ Elige qué parte pintar ¦ Izvēlies, ko gleznot ¦ Wybierz fragment
+Close ¦ Schließen ¦ Fermer ¦ Cerrar ¦ Aizvērt ¦ Zamknij
+Colors ¦ Farben ¦ Couleurs ¦ Colores ¦ Krāsas ¦ Kolory
+Come close. A face or a pet that fills the frame turns out best. ¦ Geh nah ran. Ein Gesicht oder Tier, das den Rahmen füllt, gelingt am besten. ¦ Rapprochez-vous. Un visage ou un animal qui remplit le cadre donne le meilleur résultat. ¦ Acércate. Una cara o una mascota que llene el encuadre queda mejor. ¦ Nāc tuvāk. Vislabāk izdodas seja vai mīlulis, kas aizpilda kadru. ¦ Podejdź bliżej. Najlepiej wychodzi twarz lub zwierzak na cały kadr.
+Continue ¦ Weiter ¦ Continuer ¦ Continuar ¦ Turpināt ¦ Dalej
+Cut along the dashed lines and glue the sheets over one another. ¦ Schneide an den gestrichelten Linien und klebe die Blätter übereinander. ¦ Découpez le long des pointillés et collez les feuilles l’une sur l’autre. ¦ Corta por las líneas discontinuas y pega las hojas una sobre otra. ¦ Nogriez pa pārtrauktajām līnijām un uzlīmē lapas citu uz citas. ¦ Tnij wzdłuż linii przerywanych i sklej arkusze na zakładkę.
+Dabbing brush ¦ Tupfpinsel ¦ Pinceau à tapoter ¦ Pincel de toques ¦ Piesitienu ota ¦ Pędzel do stemplowania
+Daubly %@. Your photos are turned into canvases on this iPhone and are never uploaded. ¦ Daubly %@. Deine Fotos werden auf diesem iPhone in Leinwände verwandelt und nie hochgeladen. ¦ Daubly %@. Vos photos deviennent des toiles sur cet iPhone et ne sont jamais envoyées. ¦ Daubly %@. Tus fotos se convierten en lienzos en este iPhone y nunca se suben. ¦ Daubly %@. Tavi fotoattēli par audekliem pārtop šajā iPhone un nekad netiek augšupielādēti. ¦ Daubly %@. Twoje zdjęcia zmieniają się w płótna na tym iPhonie i nigdy nie są wysyłane.
+Daubly Pro ¦ Daubly Pro ¦ Daubly Pro ¦ Daubly Pro ¦ Daubly Pro ¦ Daubly Pro
+Daubly Pro is active ¦ Daubly Pro ist aktiv ¦ Daubly Pro est actif ¦ Daubly Pro está activo ¦ Daubly Pro ir aktīvs ¦ Daubly Pro jest aktywne
+Daubly Pro is active again ¦ Daubly Pro ist wieder aktiv ¦ Daubly Pro est de nouveau actif ¦ Daubly Pro vuelve a estar activo ¦ Daubly Pro atkal ir aktīvs ¦ Daubly Pro znów jest aktywne
+Daubly draws clean shapes and numbers from any picture. You bring the color. ¦ Daubly zeichnet aus jedem Bild klare Formen und Nummern. Die Farbe bringst du. ¦ Daubly tire de chaque image des formes nettes et des numéros. La couleur, c’est vous. ¦ Daubly saca formas limpias y números de cualquier imagen. El color lo pones tú. ¦ Daubly no jebkura attēla uzzīmē tīras formas un numurus. Krāsu pievieno tu. ¦ Daubly rysuje z każdego zdjęcia czyste kształty i numery. Kolor dodajesz ty.
+Daubly works with an empty wall for now, and nothing you paint is kept. Restart your iPhone, then open the app again. ¦ Daubly zeigt vorerst eine leere Wand, und was du malst, wird nicht gespeichert. Starte dein iPhone neu und öffne die App wieder. ¦ Pour l’instant, Daubly affiche un mur vide et rien de ce que vous peignez n’est conservé. Redémarrez votre iPhone, puis rouvrez l’app. ¦ Por ahora Daubly muestra una pared vacía y no se guarda nada de lo que pintes. Reinicia el iPhone y abre la app otra vez. ¦ Pagaidām Daubly rāda tukšu sienu, un uzgleznotais netiek saglabāts. Restartē iPhone un atver lietotni vēlreiz. ¦ Na razie Daubly pokazuje pustą ścianę i nie zapisuje tego, co malujesz. Uruchom iPhone’a ponownie i otwórz aplikację jeszcze raz.
+Delete ¦ Löschen ¦ Supprimer ¦ Eliminar ¦ Dzēst ¦ Usuń
+Delete a picture you no longer need, watch one ad for another photo, or paint without a limit with Pro. ¦ Lösche ein Bild, das du nicht mehr brauchst, sieh eine Werbung für ein weiteres Foto an oder male mit Pro ohne Limit. ¦ Supprimez un tableau dont vous n’avez plus besoin, regardez une pub pour une photo de plus, ou peignez sans limite avec Pro. ¦ Elimina un cuadro que ya no necesites, mira un anuncio para otra foto o pinta sin límite con Pro. ¦ Izdzēs gleznu, kas vairs nav vajadzīga, noskaties vienu reklāmu, lai iegūtu vēl vienu foto, vai glezno bez ierobežojuma ar Pro. ¦ Usuń obraz, którego już nie potrzebujesz, obejrzyj reklamę za kolejne zdjęcie albo maluj bez limitu z Pro.
+Delete this picture? ¦ Dieses Bild löschen? ¦ Supprimer ce tableau ? ¦ ¿Eliminar este cuadro? ¦ Vai dzēst šo gleznu? ¦ Usunąć ten obraz?
+Detail ¦ Details ¦ Détail ¦ Detalle ¦ Detaļas ¦ Szczegóły
+Done ¦ Fertig ¦ Terminé ¦ Terminado ¦ Gatavs ¦ Gotowe
+Enamel brush ¦ Lackpinsel ¦ Pinceau à laque ¦ Pincel de esmalte ¦ Emaljas ota ¦ Pędzel do emalii
+Every photo a painting ¦ Aus jedem Foto ein Gemälde ¦ Chaque photo devient un tableau ¦ Cada foto, un cuadro ¦ Katrs foto kļūst par gleznu ¦ Każde zdjęcie obrazem
+Example picture ¦ Beispielbild ¦ Tableau d’exemple ¦ Cuadro de ejemplo ¦ Parauga glezna ¦ Przykładowy obraz
+Fine ¦ Fein ¦ Fin ¦ Fino ¦ Smalks ¦ Drobne
+Fine pictures are easier to paint on several sheets. ¦ Feine Bilder malen sich auf mehreren Blättern leichter. ¦ Les tableaux très détaillés se peignent mieux sur plusieurs feuilles. ¦ Los cuadros con mucho detalle se pintan mejor en varias hojas. ¦ Smalkas gleznas ir vieglāk krāsot uz vairākām lapām. ¦ Drobne obrazy łatwiej malować na kilku arkuszach.
+Finished ¦ Fertig ¦ Terminé ¦ Terminado ¦ Pabeigta ¦ Ukończony
+Finished size %@ ¦ Fertige Größe %@ ¦ Taille finale %@ ¦ Tamaño final %@ ¦ Gatavais izmērs %@ ¦ Gotowy rozmiar %@
+Flat brush ¦ Flachpinsel ¦ Pinceau plat ¦ Pincel plano ¦ Plakanā ota ¦ Pędzel płaski
+Free ¦ Frei ¦ Libre ¦ Libre ¦ Brīvi ¦ Dowolnie
+From our studio ¦ Aus unserem Atelier ¦ De notre atelier ¦ De nuestro estudio ¦ No mūsu darbnīcas ¦ Z naszej pracowni
+Help and contact ¦ Hilfe und Kontakt ¦ Aide et contact ¦ Ayuda y contacto ¦ Palīdzība un saziņa ¦ Pomoc i kontakt
+Helper patterns ¦ Hilfsmuster ¦ Motifs d’aide ¦ Dibujos de ayuda ¦ Palīgraksti ¦ Wzory pomocnicze
+Hint ¦ Tipp ¦ Indice ¦ Pista ¦ Padoms ¦ Podpowiedź
+How to do it ¦ So geht es ¦ Comment faire ¦ Cómo se hace ¦ Kā to darīt ¦ Jak to zrobić
+How to paint ¦ So malst du ¦ Comment peindre ¦ Cómo se pinta ¦ Kā gleznot ¦ Jak malować
+It may still be in iCloud. Connect to the internet and try again, or choose another picture. ¦ Vielleicht liegt es noch in iCloud. Verbinde dich mit dem Internet und versuche es erneut, oder wähle ein anderes Bild. ¦ Elle est peut-être encore dans iCloud. Connectez-vous à Internet et réessayez, ou choisissez une autre image. ¦ Quizá siga en iCloud. Conéctate a internet e inténtalo de nuevo, o elige otra imagen. ¦ Iespējams, tas vēl ir iCloud. Izveido interneta savienojumu un mēģini vēlreiz vai izvēlies citu attēlu. ¦ Może być jeszcze w iCloud. Połącz się z internetem i spróbuj ponownie albo wybierz inne zdjęcie.
+It was deleted, or its file is damaged. Your other pictures are fine. ¦ Es wurde gelöscht, oder die Datei ist beschädigt. Deine anderen Bilder sind in Ordnung. ¦ Il a été supprimé ou son fichier est abîmé. Vos autres tableaux vont bien. ¦ Se eliminó o su archivo está dañado. Tus otros cuadros están bien. ¦ Tā ir izdzēsta, vai tās fails ir bojāts. Pārējās gleznas ir kārtībā. ¦ Został usunięty albo jego plik jest uszkodzony. Pozostałe obrazy są w porządku.
+Large ¦ Groß ¦ Grand ¦ Grande ¦ Liels ¦ Duży
+Lifetime ¦ Für immer ¦ À vie ¦ Para siempre ¦ Uz visiem laikiem ¦ Na zawsze
+Look around first ¦ Erst umsehen ¦ Regarder d’abord ¦ Echar un vistazo antes ¦ Vispirms apskatīties ¦ Najpierw się rozejrzę
+Made with Daubly ¦ Gemacht mit Daubly ¦ Réalisé avec Daubly ¦ Hecho con Daubly ¦ Izveidots ar Daubly ¦ Zrobione w Daubly
+Make the PDF ¦ PDF erstellen ¦ Créer le PDF ¦ Crear el PDF ¦ Izveidot PDF ¦ Utwórz PDF
+Make the time-lapse ¦ Zeitraffer erstellen ¦ Créer le time-lapse ¦ Crear el time-lapse ¦ Izveidot paātrināto video ¦ Utwórz film poklatkowy
+Make your canvas ¦ Deine Leinwand ¦ Préparez votre toile ¦ Prepara tu lienzo ¦ Izveido audeklu ¦ Przygotuj płótno
+Making the canvas ¦ Leinwand entsteht ¦ Création de la toile ¦ Creando el lienzo ¦ Top audekls ¦ Powstaje płótno
+Making the film ¦ Film entsteht ¦ Création du film ¦ Creando el vídeo ¦ Top video ¦ Powstaje film
+Medium ¦ Mittel ¦ Moyen ¦ Mediano ¦ Vidējs ¦ Średni
+Mixing your colors ¦ Deine Farben werden gemischt ¦ Mélange de vos couleurs ¦ Mezclando tus colores ¦ Tiek jauktas krāsas ¦ Mieszanie kolorów
+Monthly ¦ Monatlich ¦ Mensuel ¦ Mensual ¦ Mēnesī ¦ Miesięcznie
+More ¦ Mehr ¦ Plus ¦ Más ¦ Vairāk ¦ Więcej
+More photos, 40 colors, print kits, no ads ¦ Mehr Fotos, 40 Farben, Druckvorlagen, keine Werbung ¦ Plus de photos, 40 couleurs, kits à imprimer, sans pub ¦ Más fotos, 40 colores, kits para imprimir, sin anuncios ¦ Vairāk foto, 40 krāsas, drukas komplekti, bez reklāmām ¦ Więcej zdjęć, 40 kolorów, zestawy do druku, bez reklam
+New from photo ¦ Neu aus Foto ¦ Nouveau depuis une photo ¦ Nuevo desde una foto ¦ Jauna no fotoattēla ¦ Nowy ze zdjęcia
+No ad available right now ¦ Gerade ist keine Werbung verfügbar ¦ Aucune pub disponible pour l’instant ¦ Ahora no hay anuncios disponibles ¦ Šobrīd reklāma nav pieejama ¦ Teraz nie ma dostępnej reklamy
+No ads, no mark on your films ¦ Keine Werbung, kein Zeichen auf deinen Filmen ¦ Pas de pub, pas de marque sur vos films ¦ Sin anuncios ni marca en tus vídeos ¦ Bez reklāmām un bez zīmes tavos video ¦ Bez reklam i bez znaku na filmach
+No hints left ¦ Keine Tipps mehr ¦ Plus d’indices ¦ No quedan pistas ¦ Padomi ir beigušies ¦ Brak podpowiedzi
+No purchase found on this Apple account ¦ Kein Kauf in diesem Apple Account gefunden ¦ Aucun achat trouvé sur ce compte Apple ¦ No se encontró ninguna compra en esta cuenta de Apple ¦ Šajā Apple kontā pirkums nav atrasts ¦ Nie znaleziono zakupu na tym koncie Apple
+Normal ¦ Normal ¦ Normale ¦ Normal ¦ Parasts ¦ Zwykły
+Not saved. Try again ¦ Nicht gesichert. Erneut versuchen ¦ Non enregistré. Réessayer ¦ No se guardó. Reintentar ¦ Nav saglabāts. Mēģināt vēlreiz ¦ Nie zapisano. Spróbuj ponownie
+Nothing to restore ¦ Nichts wiederherzustellen ¦ Rien à restaurer ¦ Nada que restaurar ¦ Nav, ko atjaunot ¦ Nie ma czego przywracać
+Now with a photo you love. Close-ups of faces and pets work best. ¦ Jetzt mit einem Foto, das du liebst. Nahaufnahmen von Gesichtern und Tieren gelingen am besten. ¦ Maintenant, avec une photo que vous aimez. Les gros plans de visages et d’animaux donnent le meilleur résultat. ¦ Ahora con una foto que te guste. Los primeros planos de caras y mascotas quedan mejor. ¦ Tagad ar fotoattēlu, kas tev mīļš. Vislabāk izdodas seju un mīluļu tuvplāni. ¦ Teraz ze zdjęciem, które lubisz. Najlepiej wychodzą zbliżenia twarzy i zwierzaków.
+Number %lld is done ¦ Nummer %lld ist fertig ¦ Le numéro %lld est terminé ¦ El número %lld está listo ¦ %lld. numurs ir gatavs ¦ Numer %lld gotowy
+Number %lld is on your brush. Paint three areas. ¦ Nummer %lld ist auf deinem Pinsel. Male drei Flächen aus. ¦ Le numéro %lld est sur votre pinceau. Peignez trois zones. ¦ El número %lld está en tu pincel. Pinta tres zonas. ¦ Uz otas ir %lld. numurs. Nokrāso trīs laukumus. ¦ Na pędzlu masz numer %lld. Pomaluj trzy pola.
+Number %lld, %@ ¦ Nummer %1$lld, %2$@ ¦ Numéro %1$lld, %2$@ ¦ Número %1$lld, %2$@ ¦ %1$lld. numurs, %2$@ ¦ Numer %1$lld, %2$@
+Number size ¦ Größe der Nummern ¦ Taille des numéros ¦ Tamaño de los números ¦ Numuru lielums ¦ Rozmiar numerów
+Numbers ¦ Nummern ¦ Numéros ¦ Números ¦ Numuri ¦ Numery
+OK ¦ OK ¦ OK ¦ OK ¦ Labi ¦ OK
+Oak frame ¦ Eichenrahmen ¦ Cadre en chêne ¦ Marco de roble ¦ Ozola rāmis ¦ Dębowa rama
+On the left ¦ Links ¦ À gauche ¦ A la izquierda ¦ Kreisajā pusē ¦ Po lewej
+On the right ¦ Rechts ¦ À droite ¦ A la derecha ¦ Labajā pusē ¦ Po prawej
+One payment of %@. No subscription, nothing renews. ¦ Eine Zahlung von %@. Kein Abo, nichts verlängert sich. ¦ Un seul paiement de %@. Pas d’abonnement, rien ne se renouvelle. ¦ Un solo pago de %@. Sin suscripción, nada se renueva. ¦ Viens maksājums: %@. Bez abonementa, nekas neatjaunojas. ¦ Jedna płatność: %@. Bez subskrypcji, nic się nie odnawia.
+One sheet, no gluing ¦ Ein Blatt, kein Kleben ¦ Une feuille, sans collage ¦ Una hoja, sin pegar ¦ Viena lapa, nekas nav jālīmē ¦ Jeden arkusz, bez klejenia
+Opening your photo ¦ Dein Foto wird geöffnet ¦ Ouverture de votre photo ¦ Abriendo tu foto ¦ Tiek atvērts fotoattēls ¦ Otwieranie zdjęcia
+Paint it again from the start? ¦ Noch einmal von vorn malen? ¦ Le repeindre depuis le début ? ¦ ¿Pintarlo otra vez desde el principio? ¦ Vai gleznot vēlreiz no sākuma? ¦ Malować od początku?
+Painted ¦ Gemalt ¦ Peint ¦ Pintado ¦ Uzgleznots ¦ Malowany
+Painted %lld of %lld ¦ %1$lld von %2$lld gemalt ¦ %1$lld sur %2$lld peintes ¦ %1$lld de %2$lld pintadas ¦ Nokrāsoti %1$lld no %2$lld ¦ Pomalowane: %1$lld z %2$lld
+Painting ¦ Malen ¦ Peinture ¦ Pintar ¦ Gleznošana ¦ Malowanie
+Paints the next area of the selected color ¦ Malt die nächste Fläche der gewählten Farbe aus ¦ Peint la prochaine zone de la couleur choisie ¦ Pinta la siguiente zona del color elegido ¦ Nokrāso nākamo izvēlētās krāsas laukumu ¦ Maluje następne pole wybranego koloru
+Paper ¦ Papier ¦ Papier ¦ Papel ¦ Papīrs ¦ Papier
+Photo ¦ Foto ¦ Photo ¦ Foto ¦ Foto ¦ Zdjęcie
+Picture of %@ ¦ Bild vom %@ ¦ Tableau du %@ ¦ Cuadro del %@ ¦ Glezna, %@ ¦ Obraz z %@
+Poster ¦ Poster ¦ Affiche ¦ Póster ¦ Plakāts ¦ Plakat
+Hold to see your photo ¦ Halten, um dein Foto zu sehen ¦ Maintenir pour voir votre photo ¦ Mantén pulsado para ver tu foto ¦ Turi, lai redzētu savu foto ¦ Przytrzymaj, aby zobaczyć swoje zdjęcie
+Press and hold an area to pick its number. ¦ Halte eine Fläche gedrückt, um ihre Nummer zu wählen. ¦ Maintenez le doigt sur une zone pour choisir son numéro. ¦ Mantén pulsada una zona para elegir su número. ¦ Turi pirkstu uz laukuma, lai izvēlētos tā numuru. ¦ Przytrzymaj pole, aby wybrać jego numer.
+Prices come from the App Store. ¦ Die Preise kommen aus dem App Store. ¦ Les prix viennent de l’App Store. ¦ Los precios vienen del App Store. ¦ Cenas nāk no App Store. ¦ Ceny pochodzą z App Store.
+Print it at 100 percent, or send it to a print shop. ¦ Drucke es mit 100 Prozent oder gib es in einen Copyshop. ¦ Imprimez-le à 100 % ou confiez-le à un imprimeur. ¦ Imprímelo al 100 % o llévalo a una copistería. ¦ Drukā 100 procentu mērogā vai nodod tipogrāfijai. ¦ Drukuj w skali 100 procent albo zanieś do drukarni.
+Print kit ¦ Druckvorlage ¦ Kit à imprimer ¦ Kit para imprimir ¦ Drukas komplekts ¦ Zestaw do druku
+Print kits are part of Pro ¦ Druckvorlagen gehören zu Pro ¦ Les kits à imprimer font partie de Pro ¦ Los kits para imprimir son parte de Pro ¦ Drukas komplekti ir daļa no Pro ¦ Zestawy do druku są częścią Pro
+Print kits for painting with real paint ¦ Druckvorlagen zum Malen mit echter Farbe ¦ Des kits à imprimer pour peindre en vrai ¦ Kits para imprimir y pintar con pintura de verdad ¦ Drukas komplekti gleznošanai ar īstu krāsu ¦ Zestawy do druku i malowania prawdziwą farbą
+Print the numbered sheets at 100 percent. The short line at the bottom must measure 5 cm. ¦ Drucke die Blätter mit den Nummern mit 100 Prozent. Die kurze Linie unten muss 5 cm lang sein. ¦ Imprimez les feuilles numérotées à 100 %. Le petit trait en bas doit mesurer 5 cm. ¦ Imprime las hojas numeradas al 100 %. La línea corta de abajo debe medir 5 cm. ¦ Izdrukā numurētās lapas 100 procentu mērogā. Īsajai līnijai lapas apakšā jābūt 5 cm garai. ¦ Wydrukuj arkusze z numerami w skali 100 procent. Krótka linia na dole musi mieć 5 cm.
+Privacy ¦ Datenschutz ¦ Confidentialité ¦ Privacidad ¦ Privātums ¦ Prywatność
+Privacy choices ¦ Datenschutz-Auswahl ¦ Choix de confidentialité ¦ Opciones de privacidad ¦ Privātuma izvēles ¦ Ustawienia prywatności
+Privacy policy ¦ Datenschutzerklärung ¦ Politique de confidentialité ¦ Política de privacidad ¦ Privātuma politika ¦ Polityka prywatności
+Pro unlocks as soon as the purchase is approved. ¦ Pro wird freigeschaltet, sobald der Kauf genehmigt ist. ¦ Pro se débloque dès que l’achat est approuvé. ¦ Pro se activa en cuanto se apruebe la compra. ¦ Pro tiks atvērts, tiklīdz pirkums būs apstiprināts. ¦ Pro włączy się po zatwierdzeniu zakupu.
+Rate Daubly ¦ Daubly bewerten ¦ Noter Daubly ¦ Valorar Daubly ¦ Novērtēt Daubly ¦ Oceń Daubly
+Remove the small Daubly mark ¦ Das kleine Daubly-Zeichen entfernen ¦ Retirer la petite marque Daubly ¦ Quitar la pequeña marca de Daubly ¦ Noņemt mazo Daubly zīmi ¦ Usuń mały znak Daubly
+Rename ¦ Umbenennen ¦ Renommer ¦ Cambiar nombre ¦ Pārdēvēt ¦ Zmień nazwę
+Rename picture ¦ Bild umbenennen ¦ Renommer le tableau ¦ Cambiar el nombre del cuadro ¦ Pārdēvēt gleznu ¦ Zmień nazwę obrazu
+Restore ¦ Wiederherstellen ¦ Restaurer ¦ Restaurar ¦ Atjaunot ¦ Przywróć
+Restore purchases ¦ Käufe wiederherstellen ¦ Restaurer les achats ¦ Restaurar compras ¦ Atjaunot pirkumus ¦ Przywróć zakupy
+Round brush ¦ Rundpinsel ¦ Pinceau rond ¦ Pincel redondo ¦ Apaļā ota ¦ Pędzel okrągły
+Save ¦ Sichern ¦ Enregistrer ¦ Guardar ¦ Saglabāt ¦ Zapisz
+Save to Photos ¦ In Fotos sichern ¦ Enregistrer dans Photos ¦ Guardar en Fotos ¦ Saglabāt lietotnē Fotoattēli ¦ Zapisz w Zdjęciach
+Saved ¦ Gesichert ¦ Enregistré ¦ Guardado ¦ Saglabāts ¦ Zapisano
+See Pro ¦ Pro ansehen ¦ Voir Pro ¦ Ver Pro ¦ Skatīt Pro ¦ Zobacz Pro
+See all ¦ Alle zeigen ¦ Tout voir ¦ Ver todo ¦ Skatīt visas ¦ Pokaż wszystkie
+Seeing colors ¦ Farben sehen ¦ Voir les couleurs ¦ Ver los colores ¦ Krāsu redzamība ¦ Widzenie kolorów
+Settings ¦ Einstellungen ¦ Réglages ¦ Ajustes ¦ Iestatījumi ¦ Ustawienia
+Share ¦ Teilen ¦ Partager ¦ Compartir ¦ Kopīgot ¦ Udostępnij
+Share the film ¦ Film teilen ¦ Partager le film ¦ Compartir el vídeo ¦ Kopīgot video ¦ Udostępnij film
+Share the picture ¦ Bild teilen ¦ Partager le tableau ¦ Compartir el cuadro ¦ Kopīgot gleznu ¦ Udostępnij obraz
+Sheet %lld of %lld, row %lld, column %lld ¦ Blatt %1$lld von %2$lld, Reihe %3$lld, Spalte %4$lld ¦ Feuille %1$lld sur %2$lld, rangée %3$lld, colonne %4$lld ¦ Hoja %1$lld de %2$lld, fila %3$lld, columna %4$lld ¦ %1$lld. lapa no %2$lld, %3$lld. rinda, %4$lld. kolonna ¦ Arkusz %1$lld z %2$lld, rząd %3$lld, kolumna %4$lld
+Show the whole picture ¦ Ganzes Bild zeigen ¦ Afficher tout le tableau ¦ Mostrar el cuadro entero ¦ Rādīt visu gleznu ¦ Pokaż cały obraz
+Size ¦ Größe ¦ Taille ¦ Tamaño ¦ Izmērs ¦ Rozmiar
+Skip ¦ Überspringen ¦ Passer ¦ Omitir ¦ Izlaist ¦ Pomiń
+Small ¦ Klein ¦ Petit ¦ Pequeño ¦ Mazs ¦ Mały
+Square ¦ Quadrat ¦ Carré ¦ Cuadrado ¦ Kvadrāts ¦ Kwadrat
+Start over ¦ Von vorn beginnen ¦ Recommencer ¦ Empezar de nuevo ¦ Sākt no jauna ¦ Zacznij od nowa
+Start painting ¦ Malen beginnen ¦ Commencer à peindre ¦ Empezar a pintar ¦ Sākt gleznot ¦ Zacznij malować
+Start with the light numbers and large areas. Let each color dry before you paint next to it. ¦ Beginne mit den hellen Nummern und großen Flächen. Lass jede Farbe trocknen, bevor du daneben malst. ¦ Commencez par les numéros clairs et les grandes zones. Laissez sécher chaque couleur avant de peindre à côté. ¦ Empieza por los números claros y las zonas grandes. Deja secar cada color antes de pintar al lado. ¦ Sāc ar gaišajiem numuriem un lielajiem laukumiem. Ļauj krāsai nožūt, pirms gleznot tai blakus. ¦ Zacznij od jasnych numerów i dużych pól. Daj farbie wyschnąć, zanim pomalujesz pole obok.
+Subscribe for %@ per month ¦ Abonnieren für %@ pro Monat ¦ S’abonner pour %@ par mois ¦ Suscribirse por %@ al mes ¦ Abonēt par %@ mēnesī ¦ Subskrybuj za %@ miesięcznie
+Subscribe for %@ per year ¦ Abonnieren für %@ pro Jahr ¦ S’abonner pour %@ par an ¦ Suscribirse por %@ al año ¦ Abonēt par %@ gadā ¦ Subskrybuj za %@ rocznie
+Tap an area with the chosen number, or drag over many at once. ¦ Tippe auf eine Fläche mit der gewählten Nummer oder streiche über viele auf einmal. ¦ Touchez une zone du numéro choisi, ou glissez sur plusieurs à la fois. ¦ Toca una zona con el número elegido o arrastra sobre varias a la vez. ¦ Pieskaries laukumam ar izvēlēto numuru vai velc pāri vairākiem uzreiz. ¦ Dotknij pola z wybranym numerem albo przeciągnij po wielu naraz.
+Tap the glowing areas ¦ Tippe auf die leuchtenden Flächen ¦ Touchez les zones qui brillent ¦ Toca las zonas que brillan ¦ Pieskaries mirdzošajiem laukumiem ¦ Dotknij świecących pól
+Ten seconds from the first stroke to the last ¦ Zehn Sekunden vom ersten bis zum letzten Strich ¦ Dix secondes, de la première à la dernière touche ¦ Diez segundos, de la primera pincelada a la última ¦ Desmit sekundes no pirmā līdz pēdējam triepienam ¦ Dziesięć sekund od pierwszego do ostatniego pociągnięcia
+Terms ¦ Bedingungen ¦ Conditions ¦ Condiciones ¦ Noteikumi ¦ Warunki
+Terms of use ¦ Nutzungsbedingungen ¦ Conditions d’utilisation ¦ Condiciones de uso ¦ Lietošanas noteikumi ¦ Warunki korzystania
+Thank you for supporting a small studio ¦ Danke, dass du ein kleines Studio unterstützt ¦ Merci de soutenir un petit studio ¦ Gracias por apoyar a un estudio pequeño ¦ Paldies, ka atbalsti mazu studiju ¦ Dziękujemy za wsparcie małego studia
+That is %@ a month ¦ Das sind %@ im Monat ¦ Soit %@ par mois ¦ Son %@ al mes ¦ Tas ir %@ mēnesī ¦ To %@ miesięcznie
+That is all there is to it ¦ Mehr ist es nicht ¦ C’est aussi simple que cela ¦ Así de sencillo ¦ Tas arī viss ¦ To wszystko
+That is number %lld ¦ Das ist Nummer %lld ¦ C’est le numéro %lld ¦ Ese es el número %lld ¦ Tas ir %lld. numurs ¦ To numer %lld
+The App Store could not verify this purchase. ¦ Der App Store konnte diesen Kauf nicht bestätigen. ¦ L’App Store n’a pas pu vérifier cet achat. ¦ El App Store no pudo verificar esta compra. ¦ App Store nevarēja apstiprināt šo pirkumu. ¦ App Store nie potwierdził tego zakupu.
+The PDF could not be made ¦ Das PDF konnte nicht erstellt werden ¦ Le PDF n’a pas pu être créé ¦ No se pudo crear el PDF ¦ PDF neizdevās izveidot ¦ Nie udało się utworzyć PDF
+The canvas and everything you painted on it are removed. The photo in your library stays. ¦ Die Leinwand und alles, was du darauf gemalt hast, wird entfernt. Das Foto in deiner Mediathek bleibt. ¦ La toile et tout ce que vous y avez peint sont supprimés. La photo reste dans votre photothèque. ¦ Se eliminan el lienzo y todo lo que pintaste en él. La foto sigue en tu fototeca. ¦ Audekls un viss uz tā uzgleznotais tiks izdzēsts. Fotoattēls tavā bibliotēkā paliks. ¦ Płótno i wszystko, co na nim namalujesz, zostanie usunięte. Zdjęcie w bibliotece pozostanie.
+The canvas becomes blank again. Share your finished picture first if you want to keep it. ¦ Die Leinwand wird wieder leer. Teile dein fertiges Bild vorher, wenn du es behalten willst. ¦ La toile redevient vierge. Partagez d’abord votre tableau terminé si vous voulez le garder. ¦ El lienzo vuelve a quedar en blanco. Comparte antes tu cuadro terminado si quieres conservarlo. ¦ Audekls atkal kļūs tukšs. Ja vēlies gatavo gleznu paturēt, vispirms to kopīgo. ¦ Płótno znów będzie puste. Jeśli chcesz zachować gotowy obraz, najpierw go udostępnij.
+The canvas was not saved ¦ Die Leinwand wurde nicht gesichert ¦ La toile n’a pas été enregistrée ¦ El lienzo no se guardó ¦ Audekls netika saglabāts ¦ Płótno nie zostało zapisane
+The film could not be made. Free up some space and try again. ¦ Der Film konnte nicht erstellt werden. Schaffe etwas Platz und versuche es erneut. ¦ Le film n’a pas pu être créé. Libérez de l’espace et réessayez. ¦ No se pudo crear el vídeo. Libera espacio e inténtalo de nuevo. ¦ Video neizdevās izveidot. Atbrīvo vietu un mēģini vēlreiz. ¦ Nie udało się utworzyć filmu. Zwolnij miejsce i spróbuj ponownie.
+The prices did not load. Check your connection. ¦ Die Preise wurden nicht geladen. Prüfe deine Verbindung. ¦ Les prix ne se sont pas chargés. Vérifiez votre connexion. ¦ No se cargaron los precios. Comprueba la conexión. ¦ Cenas neielādējās. Pārbaudi savienojumu. ¦ Ceny się nie wczytały. Sprawdź połączenie.
+The purchase did not go through ¦ Der Kauf hat nicht geklappt ¦ L’achat n’a pas abouti ¦ La compra no se completó ¦ Pirkums neizdevās ¦ Zakup się nie powiódł
+There is no Daubly Pro purchase on this Apple account. ¦ In diesem Apple Account gibt es keinen Kauf von Daubly Pro. ¦ Il n’y a pas d’achat de Daubly Pro sur ce compte Apple. ¦ No hay ninguna compra de Daubly Pro en esta cuenta de Apple. ¦ Šajā Apple kontā nav Daubly Pro pirkuma. ¦ Na tym koncie Apple nie ma zakupu Daubly Pro.
+There is room for new photos again. ¦ Jetzt ist wieder Platz für neue Fotos. ¦ Il y a de nouveau de la place pour vos photos. ¦ Vuelve a haber sitio para fotos nuevas. ¦ Atkal ir vieta jauniem fotoattēliem. ¦ Znów jest miejsce na nowe zdjęcia.
+There may be no free space left on this iPhone. ¦ Vielleicht ist auf diesem iPhone kein Speicherplatz mehr frei. ¦ Il n’y a peut-être plus d’espace libre sur cet iPhone. ¦ Puede que no quede espacio libre en este iPhone. ¦ Iespējams, šajā iPhone vairs nav brīvas vietas. ¦ Na tym iPhonie może brakować wolnego miejsca.
+There may be no free space left on this iPhone. Your settings are still here. ¦ Vielleicht ist auf diesem iPhone kein Speicherplatz mehr frei. Deine Einstellungen sind noch da. ¦ Il n’y a peut-être plus d’espace libre sur cet iPhone. Vos réglages sont toujours là. ¦ Puede que no quede espacio libre en este iPhone. Tus ajustes siguen aquí. ¦ Iespējams, šajā iPhone vairs nav brīvas vietas. Tavi iestatījumi ir saglabāti. ¦ Na tym iPhonie może brakować wolnego miejsca. Twoje ustawienia nadal tu są.
+This did not work. ¦ Das hat nicht geklappt. ¦ Cela n’a pas marché. ¦ No funcionó. ¦ Tas neizdevās. ¦ To się nie udało.
+This line is 5 cm long ¦ Diese Linie ist 5 cm lang ¦ Ce trait mesure 5 cm ¦ Esta línea mide 5 cm ¦ Šī līnija ir 5 cm gara ¦ Ta linia ma 5 cm
+This photo did not open ¦ Dieses Foto ließ sich nicht öffnen ¦ Cette photo ne s’est pas ouverte ¦ Esta foto no se abrió ¦ Šo fotoattēlu neizdevās atvērt ¦ Nie udało się otworzyć zdjęcia
+This picture did not open ¦ Dieses Bild ließ sich nicht öffnen ¦ Ce tableau ne s’est pas ouvert ¦ Este cuadro no se abrió ¦ Šo gleznu neizdevās atvērt ¦ Nie udało się otworzyć obrazu
+This picture is gone ¦ Dieses Bild ist weg ¦ Ce tableau n’est plus là ¦ Este cuadro ya no está ¦ Šīs gleznas vairs nav ¦ Tego obrazu już nie ma
+Title ¦ Titel ¦ Titre ¦ Título ¦ Nosaukums ¦ Tytuł
+Tools on the easel ¦ Werkzeuge an der Staffelei ¦ Outils sur le chevalet ¦ Herramientas del caballete ¦ Rīki uz molberta ¦ Narzędzia na sztaludze
+Try again ¦ Erneut versuchen ¦ Réessayer ¦ Reintentar ¦ Mēģināt vēlreiz ¦ Spróbuj ponownie
+Try it ¦ Ausprobieren ¦ Essayer ¦ Probar ¦ Izmēģināt ¦ Wypróbuj
+Turn a photo you love into a canvas with numbers, or start with one of ours below. ¦ Mach aus einem Lieblingsfoto eine Leinwand mit Nummern oder beginne unten mit einem Bild von uns. ¦ Transformez une photo que vous aimez en toile à numéros, ou commencez par l’un de nos tableaux ci-dessous. ¦ Convierte una foto que te guste en un lienzo con números o empieza con uno de los nuestros. ¦ Pārvērt mīļu fotoattēlu par audeklu ar numuriem vai sāc ar kādu no mūsu gleznām zemāk. ¦ Zamień ulubione zdjęcie w płótno z numerami albo zacznij od jednego z naszych poniżej.
+Turn into a canvas ¦ In Leinwand verwandeln ¦ Transformer en toile ¦ Convertir en lienzo ¦ Pārvērst par audeklu ¦ Zamień w płótno
+Letter ¦ US Letter ¦ US Letter ¦ Carta (EE. UU.) ¦ US Letter ¦ US Letter
+Pause ¦ Pause ¦ Pause ¦ Pausa ¦ Pauzēt ¦ Pauza
+Play ¦ Abspielen ¦ Lecture ¦ Reproducir ¦ Atskaņot ¦ Odtwórz
+Undo ¦ Rückgängig ¦ Annuler ¦ Deshacer ¦ Atsaukt ¦ Cofnij
+Up to 40 colors and the finest detail ¦ Bis zu 40 Farben und feinste Details ¦ Jusqu’à 40 couleurs et les détails les plus fins ¦ Hasta 40 colores y el máximo detalle ¦ Līdz 40 krāsām un vissmalkākās detaļas ¦ Do 40 kolorów i najdrobniejsze szczegóły
+Use heavy paper from 160 g, or glue the print onto a stretched canvas. ¦ Nimm festes Papier ab 160 g oder klebe den Druck auf einen Keilrahmen. ¦ Prenez un papier épais, 160 g ou plus, ou collez l’impression sur un châssis entoilé. ¦ Usa papel grueso, de 160 g o más, o pega la impresión en un bastidor. ¦ Izmanto biezu papīru, sākot no 160 g, vai uzlīmē izdruku uz audekla ar rāmi. ¦ Użyj grubego papieru od 160 g albo naklej wydruk na blejtram.
+Use two fingers to move and zoom. ¦ Mit zwei Fingern verschiebst und zoomst du. ¦ Utilisez deux doigts pour déplacer et zoomer. ¦ Usa dos dedos para mover y ampliar. ¦ Pārvieto un tuvini ar diviem pirkstiem. ¦ Przesuwaj i powiększaj dwoma palcami.
+Vibration ¦ Vibration ¦ Vibration ¦ Vibración ¦ Vibrācija ¦ Wibracje
+Waiting for approval ¦ Warten auf Genehmigung ¦ En attente d’approbation ¦ Esperando aprobación ¦ Gaida apstiprinājumu ¦ Oczekiwanie na zgodę
+Watch an ad for 1 photo ¦ Werbung ansehen für 1 Foto ¦ Regarder une pub pour 1 photo ¦ Ver un anuncio por 1 foto ¦ Skatīties reklāmu par 1 foto ¦ Obejrzyj reklamę za 1 zdjęcie
+Watch an ad for 1 print kit ¦ Werbung ansehen für 1 Druckvorlage ¦ Regarder une pub pour 1 kit à imprimer ¦ Ver un anuncio por 1 kit ¦ Skatīties reklāmu par 1 drukas komplektu ¦ Obejrzyj reklamę za 1 zestaw do druku
+Watch an ad for 5 hints ¦ Werbung ansehen für 5 Tipps ¦ Regarder une pub pour 5 indices ¦ Ver un anuncio por 5 pistas ¦ Skatīties reklāmu par 5 padomiem ¦ Obejrzyj reklamę za 5 podpowiedzi
+Watch one ad for 5 more in this picture, or get them without a limit with Pro. ¦ Sieh eine Werbung für 5 weitere in diesem Bild an, oder bekomme sie mit Pro ohne Limit. ¦ Regardez une pub pour en avoir 5 de plus dans ce tableau, ou profitez-en sans limite avec Pro. ¦ Mira un anuncio y consigue 5 más en este cuadro, o tenlas sin límite con Pro. ¦ Noskaties vienu reklāmu, lai šajā gleznā iegūtu vēl 5, vai izmanto tos bez ierobežojuma ar Pro. ¦ Obejrzyj reklamę za 5 kolejnych w tym obrazie albo korzystaj bez limitu z Pro.
+Watch one ad to print this picture, or print as often as you like with Pro. ¦ Sieh eine Werbung an, um dieses Bild zu drucken, oder drucke mit Pro, so oft du willst. ¦ Regardez une pub pour imprimer ce tableau, ou imprimez autant que vous voulez avec Pro. ¦ Mira un anuncio para imprimir este cuadro o imprime cuanto quieras con Pro. ¦ Noskaties vienu reklāmu, lai izdrukātu šo gleznu, vai ar Pro drukā, cik vēlies. ¦ Obejrzyj reklamę, aby wydrukować ten obraz, albo drukuj bez limitu z Pro.
+White frame ¦ Weißer Rahmen ¦ Cadre blanc ¦ Marco blanco ¦ Balts rāmis ¦ Biała rama
+Yearly ¦ Jährlich ¦ Annuel ¦ Anual ¦ Gadā ¦ Rocznie
+Your canvas with numbers ¦ Deine Leinwand mit Nummern ¦ Votre toile avec les numéros ¦ Tu lienzo con números ¦ Tavs audekls ar numuriem ¦ Twoje płótno z numerami
+Your paintings could not be opened ¦ Deine Bilder ließen sich nicht öffnen ¦ Vos tableaux n’ont pas pu être ouverts ¦ No se pudieron abrir tus cuadros ¦ Tavas gleznas neizdevās atvērt ¦ Nie udało się otworzyć twoich obrazów
+Your paints ¦ Deine Farben ¦ Vos couleurs ¦ Tus pinturas ¦ Tavas krāsas ¦ Twoje farby
+Your photo ¦ Dein Foto ¦ Votre photo ¦ Tu foto ¦ Tavs fotoattēls ¦ Twoje zdjęcie
+Your photo becomes a painting ¦ Dein Foto wird zum Gemälde ¦ Votre photo devient un tableau ¦ Tu foto se convierte en cuadro ¦ Tavs foto kļūst par gleznu ¦ Twoje zdjęcie staje się obrazem
+Your photo stays on this iPhone ¦ Dein Foto bleibt auf diesem iPhone ¦ Votre photo reste sur cet iPhone ¦ Tu foto se queda en este iPhone ¦ Tavs fotoattēls paliek šajā iPhone ¦ Twoje zdjęcie zostaje na tym iPhonie
+Your photos ¦ Deine Fotos ¦ Vos photos ¦ Tus fotos ¦ Tavi fotoattēli ¦ Twoje zdjęcia
+Your picture, painted ¦ Dein Bild, gemalt ¦ Votre image, peinte ¦ Tu imagen, pintada ¦ Tavs attēls, uzgleznots ¦ Twój obraz, namalowany
+Your time-lapse ¦ Dein Zeitraffer ¦ Votre time-lapse ¦ Tu time-lapse ¦ Tavs paātrinātais video ¦ Twój film poklatkowy
+Your wall ¦ Deine Wand ¦ Votre mur ¦ Tu pared ¦ Tava siena ¦ Twoja ściana

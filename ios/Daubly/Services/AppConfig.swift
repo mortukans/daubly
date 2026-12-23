@@ -2,7 +2,7 @@ import Foundation
 
 /// Every value that differs between test and production lives here.
 enum AppConfig {
-    static let appStoreID = "0000000000"              // TODO(owner): numeric Apple ID after the App Store Connect record exists
+    static let appStoreID = "6851347145"
     static let supportEmail = "support@example.com"   // TODO(owner)
     static let privacyURL = URL(string: "https://example.com/daubly/privacy.html")!  // TODO(owner)
     static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!

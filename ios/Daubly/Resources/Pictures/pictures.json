@@ -1,0 +1,122 @@
+[
+ {
+  "id": "corgi",
+  "width": 800,
+  "height": 1000,
+  "colors": 18,
+  "regions": 167,
+  "minutes": 5
+ },
+ {
+  "id": "harbour_dusk",
+  "width": 1000,
+  "height": 800,
+  "colors": 24,
+  "regions": 675,
+  "minutes": 20
+ },
+ {
+  "id": "lemon_branch",
+  "width": 800,
+  "height": 1000,
+  "colors": 18,
+  "regions": 193,
+  "minutes": 6
+ },
+ {
+  "id": "sailboat",
+  "width": 800,
+  "height": 1000,
+  "colors": 18,
+  "regions": 250,
+  "minutes": 8
+ },
+ {
+  "id": "bicycle_wall",
+  "width": 1000,
+  "height": 800,
+  "colors": 24,
+  "regions": 850,
+  "minutes": 25
+ },
+ {
+  "id": "koi_pond",
+  "width": 800,
+  "height": 1000,
+  "colors": 22,
+  "regions": 466,
+  "minutes": 14
+ },
+ {
+  "id": "fox",
+  "width": 800,
+  "height": 1000,
+  "colors": 20,
+  "regions": 280,
+  "minutes": 8
+ },
+ {
+  "id": "lighthouse",
+  "width": 800,
+  "height": 1000,
+  "colors": 20,
+  "regions": 476,
+  "minutes": 14
+ },
+ {
+  "id": "strawberry_bowl",
+  "width": 1000,
+  "height": 800,
+  "colors": 20,
+  "regions": 439,
+  "minutes": 13
+ },
+ {
+  "id": "mountain_lake",
+  "width": 1000,
+  "height": 800,
+  "colors": 22,
+  "regions": 376,
+  "minutes": 11
+ },
+ {
+  "id": "cactus_shelf",
+  "width": 1000,
+  "height": 800,
+  "colors": 20,
+  "regions": 256,
+  "minutes": 8
+ },
+ {
+  "id": "balloon_hills",
+  "width": 800,
+  "height": 1000,
+  "colors": 22,
+  "regions": 380,
+  "minutes": 12
+ },
+ {
+  "id": "two_teacups",
+  "width": 1000,
+  "height": 800,
+  "colors": 20,
+  "regions": 289,
+  "minutes": 9
+ },
+ {
+  "id": "tulip_field",
+  "width": 1000,
+  "height": 800,
+  "colors": 24,
+  "regions": 813,
+  "minutes": 24
+ },
+ {
+  "id": "red_barn_snow",
+  "width": 1000,
+  "height": 800,
+  "colors": 20,
+  "regions": 512,
+  "minutes": 15
+ }
+]

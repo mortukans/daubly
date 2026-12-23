@@ -1,0 +1,37 @@
+name: iOS CI
+# Same script as the Mac mini (.github/mac-tests.sh), one job per part.
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: 'JSON list of parts, e.g. ["core","unit","flow","shots","variants","release"]'
+        default: '["core","unit"]'
+      runner:
+        default: macos-15
+permissions:
+  contents: read
+jobs:
+  part:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run part
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X"
+          curl -sSL -o "$RUNNER_TEMP/x.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q "$RUNNER_TEMP/x.zip" -d "$RUNNER_TEMP"; export PATH="$RUNNER_TEMP/xcodegen/bin:$PATH"
+          export RESULTS_DIR="$RUNNER_TEMP/results" DERIVED_DATA="$RUNNER_TEMP/dd" PACKAGES_DIR="$RUNNER_TEMP/pkgs"
+          export SIMULATOR_ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) for x in d[k] if 'iPhone' in x['name']][-1])")
+          echo "$PART" > .github/mac-part.txt; bash .github/mac-tests.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.part }}
+          path: ${{ runner.temp }}/results
+          retention-days: 14

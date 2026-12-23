@@ -1,0 +1,97 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "shouldTranslate" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daubly"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daubly saves your finished pictures and time-lapse videos to your photo library."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daubly sichert deine fertigen Bilder und Zeitraffer-Videos in deiner Fotomediathek."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daubly enregistre vos tableaux terminés et vos time-lapses dans votre photothèque."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daubly guarda tus cuadros terminados y tus time-lapses en tu fototeca."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daubly saglabā pabeigtās gleznas un paātrinātos video tavā fotoattēlu bibliotēkā."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daubly zapisuje gotowe obrazy i filmy poklatkowe w twojej bibliotece zdjęć."
+          }
+        }
+      }
+    },
+    "NSUserTrackingUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your choice helps show ads that fit you and keeps the free version going. Your photos and paintings are never shared."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Auswahl hilft, passende Werbung zu zeigen, und erhält die Gratisversion. Deine Fotos und Bilder werden nie weitergegeben."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre choix permet d’afficher des pubs adaptées et de faire vivre la version gratuite. Vos photos et tableaux ne sont jamais partagés."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu elección ayuda a mostrar anuncios adecuados y mantiene la versión gratuita. Tus fotos y cuadros nunca se comparten."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tava izvēle palīdz rādīt piemērotas reklāmas un uztur bezmaksas versiju. Tavi fotoattēli un gleznas nekad netiek nodoti citiem."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój wybór pomaga pokazywać dopasowane reklamy i utrzymać darmową wersję. Twoje zdjęcia i obrazy nigdy nie są udostępniane."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

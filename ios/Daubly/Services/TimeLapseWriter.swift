@@ -159,13 +159,13 @@ final class TimeLapseWriter: @unchecked Sendable {
         context.fill(outer)
         context.restoreGState()
         guard let frame = request.frame else { return }
-        Self.drawSlices(of: frame, in: outer, cap: 24 * zoom)
+        Self.drawSlices(of: frame, in: outer, cap: FramedPictureMath.cap * zoom)
     }
 
     /// The nine parts of the moulding one by one. A resizable `UIImage` tears when it is drawn into a scaled context.
     private static func drawSlices(of frame: UIImage, in outer: CGRect, cap: CGFloat) {
         guard let source = frame.cgImage else { return }
-        let width = CGFloat(source.width), height = CGFloat(source.height), inset: CGFloat = 24 * frame.scale
+        let width = CGFloat(source.width), height = CGFloat(source.height), inset: CGFloat = FramedPictureMath.cap * frame.scale
         let fromX: [CGFloat] = [0, inset, width - inset, width], fromY: [CGFloat] = [0, inset, height - inset, height]
         // Whole pixels, so that no hairline shows between two parts.
         let toX: [CGFloat] = [outer.minX, outer.minX + cap, outer.maxX - cap, outer.maxX].map { $0.rounded() }

@@ -26,8 +26,9 @@ struct FramedPicture<Content: View>: View {
 
     /// Drawn larger or smaller than its size in points, so that thin frames keep their profile.
     private func moulding(_ size: CGSize) -> some View {
-        Image(style.imageName)
-            .resizable(capInsets: EdgeInsets(top: 24, leading: 24, bottom: 24, trailing: 24), resizingMode: .stretch)
+        let cap: CGFloat = FramedPictureMath.cap
+        return Image(style.imageName)
+            .resizable(capInsets: EdgeInsets(top: cap, leading: cap, bottom: cap, trailing: cap), resizingMode: .stretch)
             .frame(width: size.width / thickness, height: size.height / thickness)
             .scaleEffect(thickness)
             .frame(width: size.width, height: size.height)
@@ -37,6 +38,9 @@ struct FramedPicture<Content: View>: View {
 }
 
 enum FramedPictureMath {
+    /// The moulding is 16 pt wide, but its shadow on the picture reaches 40 pt. A smaller cap stretches that shadow over the whole picture.
+    static let cap: CGFloat = 44
+
     /// Width / height including the moulding, close enough for a typical width of 160 to 340 pt.
     static func outerRatio(_ ratio: CGFloat, border: CGFloat) -> CGFloat {
         let width: CGFloat = 200

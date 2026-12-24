@@ -55,6 +55,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.daubly.app
+        # XcodeGen puts "1,2" on every iOS app target, which wins over the project setting above.
+        TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: Cobalt
         ENABLE_PREVIEWS: YES

@@ -76,6 +76,10 @@ platform :ios do
       export_options: { provisioningProfiles: { APP_ID => profile } },
     )
 
+    # iPhone only: Apple refuses a portrait-only app that also claims to support iPad.
+    family = sh("unzip -p ../build/Daubly.ipa Payload/Daubly.app/Info.plist | plutil -extract UIDeviceFamily json -o - -", log: false).strip
+    UI.user_error!("UIDeviceFamily is #{family}, expected [1]") unless family == "[1]"
+
     pilot(
       api_key: api_key, ipa: "build/Daubly.ipa",
       skip_waiting_for_build_processing: true,

@@ -239,6 +239,7 @@ private struct SidePicker: View {
                 .font(.subheadline.weight(.semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .foregroundStyle(isOn ? Theme.onCobalt : Theme.inkSoft)
                 .frame(maxWidth: .infinity, minHeight: 38)
                 .background(isOn ? Theme.cobalt : Color.clear, in: Capsule())

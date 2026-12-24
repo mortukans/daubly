@@ -29,10 +29,10 @@ if [ "$PART" != "+core+" ]; then
   if has dark; then xcrun simctl ui "$MAIN" appearance dark; t dark DaublyUITests/StoreScreenshotTests/testDarkScreens; fi
   if has variants; then
     shot() { xcrun simctl terminate "$UDID" com.daubly.app >/dev/null 2>&1; xcrun simctl launch "$UDID" com.daubly.app -demoData -skipOnboarding -noAds -forceFree -screen "$2" "${@:4}" >/dev/null; sleep "$3"; xcrun simctl io "$UDID" screenshot "$1" >/dev/null 2>&1; }
-    main() { mkdir -p "$1"; for s in onboarding gallery crop studio easel finished printKit paywall settings limit pictures; do w=9; [ $s = studio ] && w=25; shot "$1/$s.png" $s $w; done; }
+    main() { mkdir -p "$1"; shot "$1/warmup.png" gallery 45; rm -f "$1/warmup.png"; for s in onboarding gallery crop studio easel finished printKit paywall settings limit pictures; do w=22; [ $s = studio ] && w=60; shot "$1/$s.png" $s $w; done; }
     stamp small; newsim small iPhone-SE-3rd-generation iPhone-16e; xcrun simctl install "$UDID" "$APP"; main "$OUT/small"
     stamp xxl; newsim xxl iPhone-17-Pro iPhone-16-Pro; xcrun simctl install "$UDID" "$APP"; xcrun simctl ui "$UDID" content_size accessibility-extra-large; main "$OUT/xxl_text"; xcrun simctl ui "$UDID" content_size large
-    stamp languages; mkdir -p "$OUT/languages"; for l in en de fr es lv pl; do for s in gallery paywall; do shot "$OUT/languages/${l}_$s.png" $s 9 -AppleLanguages "($l)"; done; done
+    stamp languages; mkdir -p "$OUT/languages"; for l in en de fr es lv pl; do for s in gallery paywall; do shot "$OUT/languages/${l}_$s.png" $s 22 -AppleLanguages "($l)"; done; done
   fi
   if has release; then stamp release; xcodebuild build "${XC[@]}" -configuration Release -destination "generic/platform=iOS" > "$OUT/release.txt" 2>&1 || RC=1
     grep -E "error:|\*\* BUILD" "$OUT/release.txt" | sort -u | tee "$OUT/release-summary.txt"; du -sm "$DERIVED_DATA/Build/Products/Release-iphoneos/Daubly.app" | tee -a "$OUT/release-summary.txt"; fi

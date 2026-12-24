@@ -189,7 +189,7 @@ struct BuiltInListView: View {
     private func cell(_ picture: BuiltInPicture) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             ShelfPicture(picture: picture, height: picture.ratio > 1 ? 138 : 190) { preview = picture }
-            Text(verbatim: picture.title).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink).lineLimit(1)
+            Text(verbatim: picture.title).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink).lineLimit(2)
             Text("\(picture.colors) colors · about \(picture.minutes) min").font(.caption).foregroundStyle(Theme.inkSoft)
         }
     }
@@ -213,7 +213,7 @@ struct PicturePreviewSheet: View {
             .shadow(color: Color.black.opacity(0.2), radius: 14, x: 0, y: 10)
             .accessibilityHidden(true)
             Text(verbatim: picture.title).displayFont(21, .bold, relativeTo: .title).foregroundStyle(Theme.ink)
-            HStack(spacing: 14) {
+            FactRow {
                 Fact(icon: "colours", text: "\(picture.colors) colors")
                 Fact(icon: "regions", text: "\(picture.regions) areas")
                 Fact(icon: "clock", text: "About \(picture.minutes) min")
@@ -267,5 +267,17 @@ struct Fact: View {
         }
         .foregroundStyle(Theme.inkSoft)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Two or three facts side by side, or below each other when large text needs the room.
+struct FactRow<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 14) { content() }
+            VStack(spacing: 4) { content() }
+        }
     }
 }

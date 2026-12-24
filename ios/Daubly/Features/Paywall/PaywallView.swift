@@ -20,11 +20,23 @@ struct PaywallView: View {
 
     var body: some View {
         // The close button is outside of the scroll view, so it always keeps clear of the status bar.
+        GeometryReader { proxy in screen(height: proxy.size.height) }
+            .background(Theme.wall.ignoresSafeArea())
+            .task { if store.products.isEmpty { await store.loadProducts() } }
+            .onChange(of: store.isPro) { _, isPro in
+                if isPro { dismiss() }
+            }
+            .alert(item: $notice) { notice in
+                Alert(title: Text(notice.title), message: Text(verbatim: notice.message))
+            }
+    }
+
+    /// The picture gives way on short screens, so that the button with the price is visible without scrolling.
+    private func screen(height: CGFloat) -> some View {
         ZStack(alignment: .topTrailing) {
-            Theme.wall.ignoresSafeArea()
             ScrollView {
                 VStack(spacing: 0) {
-                    heroPicture
+                    heroPicture(height: min(290, max(150, 0.93 * height - 437)))
                     VStack(alignment: .leading, spacing: 15) {
                         Text("Every photo a painting")
                             .displayFont(26, .bold, relativeTo: .largeTitle)
@@ -44,21 +56,14 @@ struct PaywallView: View {
                 .padding(.top, 4)
                 .accessibilityIdentifier("closePaywall")
         }
-        .task { if store.products.isEmpty { await store.loadProducts() } }
-        .onChange(of: store.isPro) { _, isPro in
-            if isPro { dismiss() }
-        }
-        .alert(item: $notice) { notice in
-            Alert(title: Text(notice.title), message: Text(verbatim: notice.message))
-        }
     }
 
-    private var heroPicture: some View {
+    private func heroPicture(height: CGFloat) -> some View {
         ZStack {
             StudioWall()
             Image("illus_pro").resizable().scaledToFit().padding(.top, 30)
         }
-        .frame(height: 290)
+        .frame(height: height)
         .clipped()
         .overlay {
             LinearGradient(

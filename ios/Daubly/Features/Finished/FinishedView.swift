@@ -104,7 +104,7 @@ struct FinishedView: View {
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
                 .multilineTextAlignment(.center)
-            HStack(spacing: 14) {
+            FactRow {
                 Fact(icon: "regions", text: "\(painting.regionCount) areas")
                 Fact(icon: "colours", text: "\(painting.colorCount) colors")
                 if let seconds = progress?.seconds, seconds > 0 { Fact(icon: "clock", text: "\(Formats.duration(seconds)) painting") }

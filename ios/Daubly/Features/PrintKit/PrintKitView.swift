@@ -245,6 +245,7 @@ struct ChoiceRow<Value: Hashable>: View {
                 ForEach(options, id: \.0) { option in choice(option.0, option.1) }
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     private func choice(_ value: Value, _ name: String) -> some View {

@@ -63,8 +63,9 @@ struct OnboardingView: View {
             Text(title)
                 .displayFont(24, .bold, relativeTo: .title)
                 .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Text(message).font(.callout).lineSpacing(3).foregroundStyle(Theme.inkSoft)
+            Text(message).font(.callout).lineSpacing(3).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, 28)

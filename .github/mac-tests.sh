@@ -22,13 +22,13 @@ if [ "$PART" != "+core+" ] && [ "$PART" != "+reference+" ]; then
   cp Daubly.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved "$OUT/" 2>/dev/null
   if ! grep -qF "** TEST BUILD SUCCEEDED **" "$OUT/build.txt"; then tail -30 "$OUT/build.txt"; [ -n "$CORE" ] && wait $CORE; exit 1; fi
   APP="$DERIVED_DATA/Build/Products/Debug-iphonesimulator/Daubly.app"
-  case "$PART" in *+flow-*) FLOWS=1;; *) FLOWS="";; esac
+  case "$PART" in *+flow-*|*+tenflow-*) FLOWS=1;; *) FLOWS="";; esac
   if has unit || has flow || [ -n "$FLOWS" ] || has shots || has dark; then newsim main iPhone-17-Pro iPhone-16-Pro; MAIN=$UDID
     # A new simulator is busy with itself for a while. The first launch of the app belongs to that time, not to a test.
     stamp warm-up; xcrun simctl install "$MAIN" "$APP"; xcrun simctl launch "$MAIN" com.daubly.app -demoData -skipOnboarding -noAds >/dev/null; sleep 90; xcrun simctl terminate "$MAIN" com.daubly.app
     # As if the painter had refused. One flow checks that the app explains it, no other test saves to Photos.
     xcrun simctl privacy "$MAIN" revoke photos-add com.daubly.app; echo "photos-add revoked: $?" >> "$OUT/devices.txt"; fi
-  go() { rm -rf "$OUT/$1.xcresult"; xcodebuild test-without-building "${XC[@]}" -destination "id=$MAIN" -parallel-testing-enabled NO "-only-testing:$2" -resultBundlePath "$OUT/$1.xcresult" > "$OUT/$1.txt" 2>&1; }
+  go() { rm -rf "$OUT/$1.xcresult"; xcodebuild test-without-building "${XC[@]}" -destination "id=$MAIN" -parallel-testing-enabled NO "-only-testing:$2" ${TIMES:+-test-iterations $TIMES} -resultBundlePath "$OUT/$1.xcresult" > "$OUT/$1.txt" 2>&1; }
   # Only a test runner that never started gets a second chance. A test that failed stays failed.
   t() { stamp "$1"; if ! go "$1" "$2"; then
       if grep -q "failed to initialize for UI testing" "$OUT/$1.txt" && ! grep -q "Test Case" "$OUT/$1.txt"; then stamp "$1: runner did not start, again"; mv "$OUT/$1.txt" "$OUT/$1-first.txt"; go "$1" "$2" || RC=1; else RC=1; fi; fi
@@ -37,11 +37,13 @@ if [ "$PART" != "+core+" ] && [ "$PART" != "+reference+" ]; then
   has unit && t unit DaublyTests; has flow && t flow DaublyUITests/FlowTests
   # flow-testName: one flow on its own, so that slow ones can run side by side.
   for p in ${PART//+/ }; do case "$p" in flow-*) t "$p" "DaublyUITests/FlowTests/${p#flow-}";; esac; done
+  # tenflow-testName: ten times in a row, every failure counts. Shows whether something fails only now and then.
+  for p in ${PART//+/ }; do case "$p" in tenflow-*) TIMES=10 t "$p" "DaublyUITests/FlowTests/${p#tenflow-}";; esac; done
    if has shots; then t shots DaublyUITests/StoreScreenshotTests/testLightScreens; fi
   if has dark; then xcrun simctl ui "$MAIN" appearance dark; t dark DaublyUITests/StoreScreenshotTests/testDarkScreens; fi
   if has variants || has languages; then
     # Prints when the app is not running after the wait, so that a home screen is never taken for a screen of the app.
-    shot() { snap "$@"; for _ in 1 2; do xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "com.daubly.app" && return; stamp "$1: app is not running, again"; snap "$@"; done; }
+    shot() { snap "$@"; for _ in 1 2; do xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep "com.daubly.app" >/dev/null && return; stamp "$1: app is not running, again"; snap "$@"; done; }
     snap() { xcrun simctl terminate "$UDID" com.daubly.app >/dev/null 2>&1; xcrun simctl launch "$UDID" com.daubly.app -demoData -skipOnboarding -noAds -forceFree -screen "$2" "${@:4}" >/dev/null; sleep "$3"
       # Under 200 KB there is only the launch spinner: slow machine, look again.
       for _ in 1 2 3 4 5 6 7 8; do xcrun simctl io "$UDID" screenshot "$1" >/dev/null 2>&1; [ "$(wc -c < "$1")" -gt 200000 ] && break; sleep 12; done; }

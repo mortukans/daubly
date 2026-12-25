@@ -93,8 +93,26 @@ public enum ConversionPipeline {
             used.append((old: i, l: l, a: a, b: b))
         }
         used.sort { $0.l != $1.l ? $0.l > $1.l : $0.old < $1.old }
+        let paints = lightToDark(used.map { (old: $0.old, color: ColorMath.rgb(Lab(l: Float($0.l), a: Float($0.a), b: Float($0.b)))) })
         var newIndex = [UInt8](repeating: 0, count: palette.count)
-        for (new, color) in used.enumerated() { newIndex[color.old] = UInt8(new) }
-        return (used.map { ColorMath.rgb(Lab(l: Float($0.l), a: Float($0.a), b: Float($0.b))) }, newIndex)
+        for (new, paint) in paints.enumerated() { newIndex[paint.old] = UInt8(new) }
+        return (paints.map { $0.color }, newIndex)
+    }
+
+    /// A strong colour changes its lightness when it is fitted into sRGB, and the painter sees the fitted one.
+    /// Steps nobody can see keep the order of the reference.
+    private static func lightToDark(_ paints: [(old: Int, color: RGBColor)]) -> [(old: Int, color: RGBColor)] {
+        let invisible: Float = 0.004
+        var out = paints.map { (paint: $0, l: ColorMath.lab($0.color).l) }
+        for i in stride(from: 1, to: out.count, by: 1) {
+            let value = out[i]
+            var j = i - 1
+            while j >= 0 && out[j].l + invisible < value.l {
+                out[j + 1] = out[j]
+                j -= 1
+            }
+            out[j + 1] = value
+        }
+        return out.map { $0.paint }
     }
 }

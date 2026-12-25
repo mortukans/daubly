@@ -12,6 +12,8 @@ enum PhotoError: Error {
 /// Reads photos small enough to work with, upright and without loading the full size into memory.
 enum PhotoLoader {
     static let longestSide = 2400
+    /// Panoramas and long screenshots may be longer, so that a cut-out as high as the photo still has enough pixels.
+    static let longestSideOfAStrip = 6000
     /// Longest side of the cut-out that is kept with a painting and goes into the converter.
     static let keptSide = 1400
     /// Small cut-outs are enlarged softly to the working size. The converter alone would only repeat their pixels, and stairs would show.
@@ -24,10 +26,19 @@ enum PhotoLoader {
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
             kCGImageSourceShouldCacheImmediately: true,
-            kCGImageSourceThumbnailMaxPixelSize: longestSide
+            kCGImageSourceThumbnailMaxPixelSize: side(of: source)
         ] as [CFString: Any] as CFDictionary
         guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options) else { throw PhotoError.unreadable }
         return UIImage(cgImage: image)
+    }
+
+    /// 2400, or more when the short side would fall below 1000 pixels.
+    private static func side(of source: CGImageSource) -> Int {
+        guard let facts = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = facts[kCGImagePropertyPixelWidth] as? Int, let height = facts[kCGImagePropertyPixelHeight] as? Int,
+              width > 0, height > 0 else { return longestSide }
+        let ratio: Double = Double(max(width, height)) / Double(min(width, height))
+        return max(longestSide, Int(min(Double(longestSideOfAStrip), Double(smallestSide) * ratio)))
     }
 
     /// Cuts out a part given in unit coordinates (0 to 1, origin top left) and limits its size.
@@ -41,7 +52,7 @@ enum PhotoLoader {
         guard rect.width >= 1, rect.height >= 1, let part = source.cropping(to: rect) else { return nil }
         let longest: CGFloat = max(rect.width, rect.height)
         let scale: CGFloat = longest < CGFloat(smallestSide) ? CGFloat(smallestSide) / longest : min(1, CGFloat(keptSide) / longest)
-        return redraw(part, width: max(1, Int((rect.width * scale).rounded())), height: max(1, Int((rect.height * scale).rounded())))
+        return redraw(part, width: max(1, Int((rect.width * scale).rounded())), height: max(1, Int((rect.height * scale).rounded())), onWhite: true)
     }
 
     /// The picture as sRGB bytes for the converter.
@@ -57,13 +68,18 @@ enum PhotoLoader {
     }
 
     /// Always RGBA, 8 bits, sRGB, premultiplied, whatever the source was.
-    private static func redraw(_ image: CGImage, width: Int, height: Int) -> CGImage? {
+    /// - Parameter onWhite: puts transparent parts on white, as the converter does. Without it they turn black in the stored JPEG.
+    private static func redraw(_ image: CGImage, width: Int, height: Int, onWhite: Bool = false) -> CGImage? {
         guard let space = CGColorSpace(name: CGColorSpace.sRGB),
               let context = CGContext(
                 data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: space,
                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
               ) else { return nil }
         context.interpolationQuality = .high
+        if onWhite {
+            context.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+            context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        }
         context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
         return context.makeImage()
     }

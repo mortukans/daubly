@@ -130,6 +130,7 @@ final class FlowTests: XCTestCase {
     }
 
     /// iOS stops the encoder of an app in the background. The film has to be there anyway, and a refused photo permission needs an explanation.
+    /// The test script has switched the permission off before (simctl privacy revoke photos-add): the simulator does not reliably show Apple's question.
     @MainActor
     func testTimeLapseAfterLeavingTheAppAndWithoutPhotoPermission() {
         let app = launch(["-demoData", "-skipOnboarding", "-forceFree", "-AppleLanguages", "(en)", "-screen", "finished"])
@@ -145,11 +146,6 @@ final class FlowTests: XCTestCase {
         let save: XCUIElement = app.buttons["Save to Photos"]
         XCTAssertTrue(save.waitForExistence(timeout: 300))
         save.tap()
-        let refuse: XCUIElement = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons.matching(NSPredicate(format: "label BEGINSWITH 'Don'")).firstMatch
-        let isAsked: Bool = refuse.waitForExistence(timeout: 180)
-        keepPicture("timelapse_permission_question")
-        XCTAssertTrue(isAsked)
-        refuse.tap()
         XCTAssertTrue(app.staticTexts["Allow Daubly to add photos in the Settings app."].waitForExistence(timeout: 120))
         keepPicture("timelapse_without_permission")
     }

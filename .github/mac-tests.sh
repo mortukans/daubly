@@ -25,7 +25,9 @@ if [ "$PART" != "+core+" ] && [ "$PART" != "+reference+" ]; then
   case "$PART" in *+flow-*) FLOWS=1;; *) FLOWS="";; esac
   if has unit || has flow || [ -n "$FLOWS" ] || has shots || has dark; then newsim main iPhone-17-Pro iPhone-16-Pro; MAIN=$UDID
     # A new simulator is busy with itself for a while. The first launch of the app belongs to that time, not to a test.
-    stamp warm-up; xcrun simctl install "$MAIN" "$APP"; xcrun simctl launch "$MAIN" com.daubly.app -demoData -skipOnboarding -noAds >/dev/null; sleep 90; xcrun simctl terminate "$MAIN" com.daubly.app; fi
+    stamp warm-up; xcrun simctl install "$MAIN" "$APP"; xcrun simctl launch "$MAIN" com.daubly.app -demoData -skipOnboarding -noAds >/dev/null; sleep 90; xcrun simctl terminate "$MAIN" com.daubly.app
+    # As if the painter had refused. One flow checks that the app explains it, no other test saves to Photos.
+    xcrun simctl privacy "$MAIN" revoke photos-add com.daubly.app; echo "photos-add revoked: $?" >> "$OUT/devices.txt"; fi
   go() { rm -rf "$OUT/$1.xcresult"; xcodebuild test-without-building "${XC[@]}" -destination "id=$MAIN" -parallel-testing-enabled NO "-only-testing:$2" -resultBundlePath "$OUT/$1.xcresult" > "$OUT/$1.txt" 2>&1; }
   # Only a test runner that never started gets a second chance. A test that failed stays failed.
   t() { stamp "$1"; if ! go "$1" "$2"; then

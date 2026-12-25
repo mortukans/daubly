@@ -228,4 +228,35 @@ final class RobustnessTests: XCTestCase {
         view.zoomToFit(animated: false)
         XCTAssertEqual(view.glowing.count, all.count)
     }
+
+    /// Processor time of this process in seconds, all threads.
+    private func processorTime() -> Double {
+        var usage = rusage()
+        getrusage(RUSAGE_SELF, &usage)
+        return Double(usage.ru_utime.tv_sec + usage.ru_stime.tv_sec) + Double(usage.ru_utime.tv_usec + usage.ru_stime.tv_usec) / 1_000_000
+    }
+
+    /// Nothing moves but the glow, which the system animates. The app itself must not draw or lay out anything.
+    func testZoomedEaselRestsWhenNobodyPaints() async throws {
+        let art = CanvasArt(try XCTUnwrap(BuiltInPictures.first).loadCanvas().canvas)
+        let view = EaselCanvasView(art: art, painted: [Bool](repeating: false, count: art.canvas.regionCount), look: SurfacePainter.Look())
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 700))
+        try await Task.sleep(for: .seconds(5))
+        let idle = processorTime()
+        try await Task.sleep(for: .seconds(5))
+        let without = processorTime() - idle
+        view.frame = window.bounds
+        window.addSubview(view)
+        window.isHidden = false
+        view.layoutIfNeeded()
+        view.setPulse(regions: Array(0 ..< art.canvas.regionCount), color: art.colors[0], pattern: nil, reduceMotion: false)
+        view.reveal(0, animated: false)
+        view.showHint(for: 0, reduceMotion: false)
+        try await Task.sleep(for: .seconds(12))
+        let start = processorTime()
+        try await Task.sleep(for: .seconds(5))
+        let with = processorTime() - start
+        print("Processor time in 5 s: \(without) without the easel, \(with) with it")
+        XCTAssertLessThan(with - without, 0.5)
+    }
 }

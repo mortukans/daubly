@@ -68,18 +68,27 @@ final class FlowTests: XCTestCase {
 
     @MainActor
     func testHintsRunOutAndOfferAWay() {
-        let app = launch(["-demoData", "-skipOnboarding", "-forceFree", "-screen", "easel"])
-        let hint: XCUIElement = app.descendants(matching: .any)["hint"].firstMatch
+        let app = launch(["-demoData", "-skipOnboarding", "-forceFree", "-AppleLanguages", "(en)", "-screen", "easel"])
+        let hint: XCUIElement = app.buttons["hint"]
         XCTAssertTrue(hint.waitForExistence(timeout: 60))
-        // Another color each time, because asking twice for the same area is free.
-        for number in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {
-            if app.buttons["Close"].exists { break }
-            let pot: XCUIElement = app.descendants(matching: .any)["pot_\(number)"].firstMatch
-            // Pots outside of the tray have no point to tap, and asking for it fails the test.
-            if pot.exists && app.frame.contains(pot.frame) { pot.tap() }
+        // The demo picture has its first numbers finished, so begin at the chosen one. Every hint asks for the next number:
+        // asking twice for the same area is free.
+        let chosen: XCUIElement = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'pot_' AND isSelected == true")).firstMatch
+        XCTAssertTrue(chosen.waitForExistence(timeout: 20))
+        let first: Int = Int(chosen.identifier.dropFirst(4)) ?? 0
+        XCTAssertGreaterThan(first, 0)
+        for used in 0 ..< 3 {
+            XCTAssertEqual(hint.value as? String, "\(3 - used) left")
             hint.tap()
+            XCTAssertEqual(hint.value as? String, "\(2 - used) left")
+            XCTAssertFalse(app.buttons["Close"].exists, "nothing is offered while there are hints")
+            let next: XCUIElement = app.buttons["pot_\(first + used + 1)"]
+            next.tap()
+            XCTAssertTrue(next.isSelected)
         }
-        XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))
+        hint.tap()
+        XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["No hints left"].firstMatch.exists)
         keepPicture("hints_used_up")
     }
 

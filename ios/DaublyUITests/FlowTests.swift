@@ -150,6 +150,91 @@ final class FlowTests: XCTestCase {
         keepPicture("timelapse_without_permission")
     }
 
+    /// Red, green and blue of 16 x 28 points of the film, taken from the screen.
+    @MainActor
+    private func filmPixels(_ film: XCUIElement) -> [UInt8] {
+        let screen: UIImage = XCUIScreen.main.screenshot().image
+        guard let image = screen.cgImage else { return [] }
+        let scale = CGFloat(image.width) / XCUIApplication().frame.width
+        let box: CGRect = film.frame.insetBy(dx: film.frame.width * 0.15, dy: film.frame.height * 0.2)
+        guard let part = image.cropping(to: CGRect(x: box.minX * scale, y: box.minY * scale, width: box.width * scale, height: box.height * scale)) else { return [] }
+        var bytes = [UInt8](repeating: 0, count: 16 * 28 * 4)
+        let context = CGContext(data: &bytes, width: 16, height: 28, bitsPerComponent: 8, bytesPerRow: 64, space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        context?.draw(part, in: CGRect(x: 0, y: 0, width: 16, height: 28))
+        return bytes
+    }
+
+    /// Seconds until the picture in the film changes, nil when it stands still. White never changes either.
+    /// The film stands still for less than three of its ten seconds.
+    @MainActor
+    private func secondsUntilFilmMoves(_ film: XCUIElement, limit: TimeInterval) -> TimeInterval? {
+        let begin = Date()
+        var before: [UInt8] = filmPixels(film)
+        while Date().timeIntervalSince(begin) < limit {
+            Thread.sleep(forTimeInterval: 1)
+            let now: [UInt8] = filmPixels(film)
+            let changed: Int = zip(before, now).filter { abs(Int($0) - Int($1)) > 24 }.count
+            if changed > 12 { return Date().timeIntervalSince(begin) }
+            before = now
+        }
+        return nil
+    }
+
+    @MainActor
+    private func makeFilm(leaving: Bool) -> (app: XCUIApplication, film: XCUIElement) {
+        let app = launch(["-demoData", "-skipOnboarding", "-forceFree", "-AppleLanguages", "(en)", "-screen", "finished"])
+        let make: XCUIElement = app.buttons["timelapse"]
+        XCTAssertTrue(make.waitForExistence(timeout: 60))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: make)
+        XCTAssertEqual(XCTWaiter().wait(for: [ready], timeout: 30), .completed)
+        make.tap()
+        if leaving {
+            Thread.sleep(forTimeInterval: 2)
+            XCUIDevice.shared.press(.home)
+            Thread.sleep(forTimeInterval: 8)
+            app.activate()
+        }
+        let film: XCUIElement = app.buttons["Pause"]
+        XCTAssertTrue(film.waitForExistence(timeout: 300))
+        return (app, film)
+    }
+
+    /// For comparison: nobody leaves.
+    @MainActor
+    func testFilmPreviewPlays() {
+        let (_, film) = makeFilm(leaving: false)
+        let seconds = secondsUntilFilmMoves(film, limit: 90)
+        print("FILM without leaving moves after \(seconds.map { "\($0)" } ?? "never")")
+        keepPicture("film_preview")
+        XCTAssertNotNil(seconds)
+    }
+
+    @MainActor
+    func testFilmPreviewPlaysAfterLeavingDuringTheExport() {
+        let (_, film) = makeFilm(leaving: true)
+        let seconds = secondsUntilFilmMoves(film, limit: 90)
+        print("FILM left during export moves after \(seconds.map { "\($0)" } ?? "never")")
+        keepPicture("film_preview_left_during_export")
+        XCTAssertNotNil(seconds)
+    }
+
+    /// iOS pauses a film when its app goes to the background.
+    @MainActor
+    func testFilmPreviewPlaysOnAfterLeavingWhileItPlays() {
+        let (app, film) = makeFilm(leaving: false)
+        XCTAssertNotNil(secondsUntilFilmMoves(film, limit: 90))
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 6)
+        app.activate()
+        XCTAssertTrue(film.waitForExistence(timeout: 30))
+        Thread.sleep(forTimeInterval: 2)
+        let seconds = secondsUntilFilmMoves(film, limit: 40)
+        print("FILM left while playing moves after \(seconds.map { "\($0)" } ?? "never")")
+        keepPicture("film_preview_left_while_playing")
+        XCTAssertNotNil(seconds)
+    }
+
     @MainActor
     func testStudioMakesACanvas() {
         let app = launch(["-demoData", "-skipOnboarding", "-forcePro", "-screen", "studio"])

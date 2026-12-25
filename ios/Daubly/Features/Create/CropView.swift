@@ -8,6 +8,7 @@ struct CropView: View {
     let choose: (PhotosPickerItem) -> Void
     let next: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var item: PhotosPickerItem?
 
     var body: some View {
@@ -43,12 +44,18 @@ struct CropView: View {
                 .font(.body)
                 .foregroundStyle(Theme.inkSoft)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 60)
+                // The photo above gives way, the words stay whole.
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, typeSize.isAccessibilitySize ? Theme.margin : 60)
             VStack(spacing: 14) {
                 Button(action: next) { ButtonLabel(title: "Turn into a canvas", icon: "regions") }
                     .buttonStyle(PrimaryButtonStyle())
                     .accessibilityIdentifier("toStudio")
-                Text("Your photo stays on this iPhone").font(.footnote).foregroundStyle(Theme.inkSoft)
+                Text("Your photo stays on this iPhone")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.inkSoft)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, Theme.margin)
         }

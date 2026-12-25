@@ -38,7 +38,9 @@ if [ "$PART" != "+core+" ] && [ "$PART" != "+reference+" ]; then
    if has shots; then t shots DaublyUITests/StoreScreenshotTests/testLightScreens; fi
   if has dark; then xcrun simctl ui "$MAIN" appearance dark; t dark DaublyUITests/StoreScreenshotTests/testDarkScreens; fi
   if has variants || has languages; then
-    shot() { xcrun simctl terminate "$UDID" com.daubly.app >/dev/null 2>&1; xcrun simctl launch "$UDID" com.daubly.app -demoData -skipOnboarding -noAds -forceFree -screen "$2" "${@:4}" >/dev/null; sleep "$3"
+    # Prints when the app is not running after the wait, so that a home screen is never taken for a screen of the app.
+    shot() { snap "$@"; for _ in 1 2; do xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "com.daubly.app" && return; stamp "$1: app is not running, again"; snap "$@"; done; }
+    snap() { xcrun simctl terminate "$UDID" com.daubly.app >/dev/null 2>&1; xcrun simctl launch "$UDID" com.daubly.app -demoData -skipOnboarding -noAds -forceFree -screen "$2" "${@:4}" >/dev/null; sleep "$3"
       # Under 200 KB there is only the launch spinner: slow machine, look again.
       for _ in 1 2 3 4 5 6 7 8; do xcrun simctl io "$UDID" screenshot "$1" >/dev/null 2>&1; [ "$(wc -c < "$1")" -gt 200000 ] && break; sleep 12; done; }
     main() { mkdir -p "$1"; shot "$1/warmup.png" gallery 45; rm -f "$1/warmup.png"; for s in onboarding gallery crop studio easel finished printKit paywall settings limit pictures; do w=22; [ $s = studio ] && w=60; shot "$1/$s.png" $s $w; done; }

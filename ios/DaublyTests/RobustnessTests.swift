@@ -1,3 +1,4 @@
+import AVFoundation
 import CoreImage
 import DaublyCore
 import ImageIO
@@ -147,6 +148,46 @@ final class RobustnessTests: XCTestCase {
         let second = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, url: url)])
         let found = try XCTUnwrap(try ModelContext(second).fetch(FetchDescriptor<Painting>()).first)
         XCTAssertEqual(found.loadProgress(for: art.canvas).order, model.progress.order)
+    }
+
+    // MARK: Film preview
+
+    private func waitUntil(_ limit: Double = 20, _ isTrue: () -> Bool) async throws -> Bool {
+        for _ in 0 ..< Int(limit * 10) {
+            if isTrue() { return true }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        return isTrue()
+    }
+
+    /// The system has paused the film, or it could not be loaded while the app was away.
+    func testFilmWakesUpAfterTheAppWasAway() async throws {
+        let art = CanvasArt(try XCTUnwrap(BuiltInPictures.first).loadCanvas().canvas)
+        let request = TimeLapseRequest(art: art, order: Array(0 ..< 20), brush: .round, frame: nil, wall: nil, mark: nil)
+        let made = try await TimeLapseWriter(request).write { _ in }
+        let place = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
+        defer { for url in [made, place] { try? FileManager.default.removeItem(at: url) } }
+
+        // Nothing there yet: the item fails for good.
+        let player = AVPlayer(url: place)
+        player.isMuted = true
+        player.play()
+        let hasFailed = try await waitUntil { player.currentItem?.status == .failed }
+        XCTAssertTrue(hasFailed)
+        try FileManager.default.moveItem(at: made, to: place)
+        FilmPlayer.wake(player, isPlaying: true)
+        let isReady = try await waitUntil { player.currentItem?.status == .readyToPlay }
+        XCTAssertTrue(isReady)
+        XCTAssertGreaterThan(player.rate, 0)
+
+        player.pause()
+        let item = player.currentItem
+        FilmPlayer.wake(player, isPlaying: false)
+        XCTAssertEqual(player.rate, 0, "the painter had paused it")
+        FilmPlayer.wake(player, isPlaying: true)
+        XCTAssertGreaterThan(player.rate, 0)
+        XCTAssertTrue(player.currentItem === item, "a healthy film is not loaded again")
+        player.pause()
     }
 
     // MARK: Drawing while zoomed in

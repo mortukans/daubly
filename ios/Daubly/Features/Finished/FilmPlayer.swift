@@ -5,6 +5,7 @@ import SwiftUI
 /// which would cover half of such a small picture.
 struct FilmPlayer: View {
     let player: AVPlayer
+    @Environment(\.scenePhase) private var scenePhase
     @State private var isPlaying = true
     @State private var fraction: Double = 0
     @State private var showsButton = false
@@ -27,6 +28,8 @@ struct FilmPlayer: View {
         }
         // The paywall covers the film, and the sheet pauses it then.
         .onAppear { if isPlaying { player.play() } }
+        // iOS pauses a film in the background and may take its decoder away. A film that became ready there never started at all.
+        .onChange(of: scenePhase) { _, phase in if phase == .active { Self.wake(player, isPlaying: isPlaying) } }
         .task { await follow() }
     }
 
@@ -37,6 +40,20 @@ struct FilmPlayer: View {
             .background(Theme.deepInk.opacity(0.72), in: Circle())
             .opacity(isPlaying && !showsButton ? 0 : 1)
             .animation(.easeOut(duration: 0.25), value: showsButton)
+    }
+
+    /// Brings the film back after the app was away: loads it again when it has failed, and plays on unless the painter paused it.
+    static func wake(_ player: AVPlayer, isPlaying: Bool) {
+        reloadIfFailed(player)
+        if isPlaying { player.play() }
+    }
+
+    /// A failed item never recovers by itself, only a new one does.
+    @discardableResult
+    static func reloadIfFailed(_ player: AVPlayer) -> Bool {
+        guard let item = player.currentItem, item.status == .failed || player.status == .failed, let film = item.asset as? AVURLAsset else { return false }
+        player.replaceCurrentItem(with: AVPlayerItem(url: film.url))
+        return true
     }
 
     private func toggle() {
@@ -51,7 +68,13 @@ struct FilmPlayer: View {
 
     /// Moves the line ten times a second and starts again at the end.
     private func follow() async {
+        var reloads = 0
         while !Task.isCancelled {
+            // In the background it would only fail again. Three times are enough for a file that cannot be played.
+            if reloads < 3, UIApplication.shared.applicationState == .active, Self.reloadIfFailed(player) {
+                reloads += 1
+                if isPlaying { player.play() }
+            }
             if let item = player.currentItem {
                 let length: Double = item.duration.seconds, now: Double = item.currentTime().seconds
                 if length.isFinite, length > 0 {

@@ -22,11 +22,18 @@ if [ "$PART" != "+core+" ] && [ "$PART" != "+reference+" ]; then
   cp Daubly.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved "$OUT/" 2>/dev/null
   if ! grep -qF "** TEST BUILD SUCCEEDED **" "$OUT/build.txt"; then tail -30 "$OUT/build.txt"; [ -n "$CORE" ] && wait $CORE; exit 1; fi
   APP="$DERIVED_DATA/Build/Products/Debug-iphonesimulator/Daubly.app"
-  if has unit || has flow || has shots || has dark; then newsim main iPhone-17-Pro iPhone-16-Pro; MAIN=$UDID; fi
-  t() { stamp "$1"; xcodebuild test-without-building "${XC[@]}" -destination "id=$MAIN" -parallel-testing-enabled NO "-only-testing:$2" -resultBundlePath "$OUT/$1.xcresult" > "$OUT/$1.txt" 2>&1 || RC=1
+  case "$PART" in *+flow-*) FLOWS=1;; *) FLOWS="";; esac
+  if has unit || has flow || [ -n "$FLOWS" ] || has shots || has dark; then newsim main iPhone-17-Pro iPhone-16-Pro; MAIN=$UDID; fi
+  go() { rm -rf "$OUT/$1.xcresult"; xcodebuild test-without-building "${XC[@]}" -destination "id=$MAIN" -parallel-testing-enabled NO "-only-testing:$2" -resultBundlePath "$OUT/$1.xcresult" > "$OUT/$1.txt" 2>&1; }
+  # Only a test runner that never started gets a second chance. A test that failed stays failed.
+  t() { stamp "$1"; if ! go "$1" "$2"; then
+      if grep -q "failed to initialize for UI testing" "$OUT/$1.txt" && ! grep -q "Test Case" "$OUT/$1.txt"; then stamp "$1: runner did not start, again"; mv "$OUT/$1.txt" "$OUT/$1-first.txt"; go "$1" "$2" || RC=1; else RC=1; fi; fi
     grep -E "Test [Cc]ase.*(passed|failed)|error:|Executed" "$OUT/$1.txt" | tee "$OUT/$1-summary.txt"
     mkdir -p "$OUT/$1"; xcrun xcresulttool export attachments --path "$OUT/$1.xcresult" --output-path "$OUT/$1" >/dev/null 2>&1; rm -rf "$OUT/$1.xcresult"; }
-  has unit && t unit DaublyTests; has flow && t flow DaublyUITests/FlowTests; if has shots; then t shots DaublyUITests/StoreScreenshotTests/testLightScreens; fi
+  has unit && t unit DaublyTests; has flow && t flow DaublyUITests/FlowTests
+  # flow-testName: one flow on its own, so that slow ones can run side by side.
+  for p in ${PART//+/ }; do case "$p" in flow-*) t "$p" "DaublyUITests/FlowTests/${p#flow-}";; esac; done
+   if has shots; then t shots DaublyUITests/StoreScreenshotTests/testLightScreens; fi
   if has dark; then xcrun simctl ui "$MAIN" appearance dark; t dark DaublyUITests/StoreScreenshotTests/testDarkScreens; fi
   if has variants || has languages; then
     shot() { xcrun simctl terminate "$UDID" com.daubly.app >/dev/null 2>&1; xcrun simctl launch "$UDID" com.daubly.app -demoData -skipOnboarding -noAds -forceFree -screen "$2" "${@:4}" >/dev/null; sleep "$3"

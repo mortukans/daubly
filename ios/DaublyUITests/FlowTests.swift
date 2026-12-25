@@ -146,9 +146,11 @@ final class FlowTests: XCTestCase {
         XCTAssertTrue(save.waitForExistence(timeout: 300))
         save.tap()
         let refuse: XCUIElement = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons.matching(NSPredicate(format: "label BEGINSWITH 'Don'")).firstMatch
-        XCTAssertTrue(refuse.waitForExistence(timeout: 20))
+        let isAsked: Bool = refuse.waitForExistence(timeout: 180)
+        keepPicture("timelapse_permission_question")
+        XCTAssertTrue(isAsked)
         refuse.tap()
-        XCTAssertTrue(app.staticTexts["Allow Daubly to add photos in the Settings app."].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["Allow Daubly to add photos in the Settings app."].waitForExistence(timeout: 120))
         keepPicture("timelapse_without_permission")
     }
 

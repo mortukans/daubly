@@ -20,6 +20,7 @@ final class Ads: NSObject {
     private(set) var rewardedReady = false
 
     @ObservationIgnored private var didStart = false
+    @ObservationIgnored private var isStarting = false
     @ObservationIgnored private var isPro = false
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private var onDismiss: (() -> Void)?
@@ -54,7 +55,9 @@ final class Ads: NSObject {
     /// Call after onboarding is finished, never on top of it.
     func start(isPro: Bool) async {
         self.isPro = isPro
-        guard !isPro, !Self.isDisabledByLaunchArgument, !didStart else { return }
+        guard !isPro, !Self.isDisabledByLaunchArgument, !didStart, !isStarting else { return }
+        isStarting = true
+        defer { isStarting = false }
         await gatherConsent()
         #if canImport(UserMessagingPlatform)
         guard ConsentInformation.shared.canRequestAds else { return }
@@ -172,6 +175,8 @@ final class Ads: NSObject {
     /// so that it never lands on the easel after its sheet was closed. The loaded ad stays for the next time.
     func showRewarded(isWanted: () -> Bool = { true }) async -> Bool {
         #if canImport(GoogleMobileAds)
+        // Without a connection at launch nothing was started, and "try again in a minute" would never help.
+        if !didStart { await start(isPro: isPro) }
         if rewarded == nil { await loadRewarded() }
         guard let ad = rewarded, isWanted(), let controller = Self.topController() else { return false }
         rewarded = nil

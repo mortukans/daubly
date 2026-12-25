@@ -11,6 +11,7 @@ struct TimeLapseSheet: View {
     let frame: FrameStyle
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(Store.self) private var store
     @State private var progress: Double = 0
     @State private var film: URL?
@@ -21,6 +22,8 @@ struct TimeLapseSheet: View {
     @State private var shared: SharedFile?
     @State private var saveState: SaveState = .ready
     @State private var showsPaywall = false
+    /// iOS stops the video encoder of an app that is not in front.
+    @State private var wasInterrupted = false
 
     private enum SaveState { case ready, saving, saved, denied, failed }
 
@@ -46,6 +49,10 @@ struct TimeLapseSheet: View {
         .presentationDragIndicator(.visible)
         .task(id: attempt) { await make() }
         .onDisappear { player?.pause() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background && film == nil { wasInterrupted = true }
+            if phase == .active && failed && wasInterrupted { attempt += 1 }
+        }
         .sheet(item: $shared) { file in ShareSheet(items: file.items).presentationDetents([.medium, .large]) }
         .fullScreenCover(isPresented: $showsPaywall, onDismiss: { if store.isPro { attempt += 1 } }) { PaywallView() }
     }
@@ -126,6 +133,7 @@ struct TimeLapseSheet: View {
         let wanted: Int = attempt
         guard madeAttempt != wanted else { return }
         failed = false
+        wasInterrupted = false
         progress = 0
         if let film { try? FileManager.default.removeItem(at: film) }
         film = nil
@@ -154,7 +162,9 @@ struct TimeLapseSheet: View {
             player = ready
             ready.play()
         } catch {
-            if !Task.isCancelled { failed = true }
+            guard !Task.isCancelled else { return }
+            // Leaving the app is no lack of space: start again, now or when the painter is back.
+            if wasInterrupted && UIApplication.shared.applicationState == .active { attempt += 1 } else { failed = true }
         }
     }
 

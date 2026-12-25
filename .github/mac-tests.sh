@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds and tests Daubly on the owner's Mac mini. .github/mac-part.txt: parts joined with +
-#   core | build | unit | flow | shots | variants | release     (shots = design PNG comparison set)
+#   core | build | unit | flow | shots | dark | variants | languages | release | reference   (shots = design PNG comparison set)
 set -uo pipefail
 cd "$(dirname "$0")/../ios" || exit 1
 PART="+$(awk 'NR==1{print $1}' ../.github/mac-part.txt)+"; OUT="$RESULTS_DIR"; mkdir -p "$OUT"
@@ -13,7 +13,8 @@ newsim() { UDID=""; local n=$1; shift; for t in "$@"; do UDID=$(xcrun simctl cre
   [ -n "$UDID" ] || { echo "no simulator $n"; exit 1; }; SIMS+=("$UDID"); xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b >/dev/null; xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100; }
 RC=0; CORE=""
 if has core; then ( swift test -c release -Xswiftc -enable-testing --package-path Core > "$OUT/core.txt" 2>&1; echo "core exit $?" >> "$OUT/core.txt" ) & CORE=$!; fi
-if [ "$PART" != "+core+" ]; then
+if has reference; then python3 -m venv "$OUT/../venv" && "$OUT/../venv/bin/pip" -q install numpy && "$OUT/../venv/bin/python" tools/palette_order.py 2>&1 | tee "$OUT/reference.txt"; rm -rf reference/build; fi
+if [ "$PART" != "+core+" ] && [ "$PART" != "+reference+" ]; then
   stamp build; xcodegen generate || exit 1
   XC=(-project Daubly.xcodeproj -scheme Daubly -derivedDataPath "$DERIVED_DATA" -clonedSourcePackagesDirPath "$PACKAGES_DIR" CODE_SIGNING_ALLOWED=NO -IDEBuildingContinueBuildingAfterErrors=YES)
   xcodebuild build-for-testing "${XC[@]}" SWIFT_OPTIMIZATION_LEVEL=-O -destination "id=$SIMULATOR_ID" > "$OUT/build.txt" 2>&1
@@ -27,12 +28,14 @@ if [ "$PART" != "+core+" ]; then
     mkdir -p "$OUT/$1"; xcrun xcresulttool export attachments --path "$OUT/$1.xcresult" --output-path "$OUT/$1" >/dev/null 2>&1; rm -rf "$OUT/$1.xcresult"; }
   has unit && t unit DaublyTests; has flow && t flow DaublyUITests/FlowTests; if has shots; then t shots DaublyUITests/StoreScreenshotTests/testLightScreens; fi
   if has dark; then xcrun simctl ui "$MAIN" appearance dark; t dark DaublyUITests/StoreScreenshotTests/testDarkScreens; fi
-  if has variants; then
-    shot() { xcrun simctl terminate "$UDID" com.daubly.app >/dev/null 2>&1; xcrun simctl launch "$UDID" com.daubly.app -demoData -skipOnboarding -noAds -forceFree -screen "$2" "${@:4}" >/dev/null; sleep "$3"; xcrun simctl io "$UDID" screenshot "$1" >/dev/null 2>&1; }
+  if has variants || has languages; then
+    shot() { xcrun simctl terminate "$UDID" com.daubly.app >/dev/null 2>&1; xcrun simctl launch "$UDID" com.daubly.app -demoData -skipOnboarding -noAds -forceFree -screen "$2" "${@:4}" >/dev/null; sleep "$3"
+      # Under 200 KB there is only the launch spinner: slow machine, look again.
+      for _ in 1 2 3 4 5 6 7 8; do xcrun simctl io "$UDID" screenshot "$1" >/dev/null 2>&1; [ "$(wc -c < "$1")" -gt 200000 ] && break; sleep 12; done; }
     main() { mkdir -p "$1"; shot "$1/warmup.png" gallery 45; rm -f "$1/warmup.png"; for s in onboarding gallery crop studio easel finished printKit paywall settings limit pictures; do w=22; [ $s = studio ] && w=60; shot "$1/$s.png" $s $w; done; }
-    stamp small; newsim small iPhone-SE-3rd-generation iPhone-16e; xcrun simctl install "$UDID" "$APP"; main "$OUT/small"
-    stamp xxl; newsim xxl iPhone-17-Pro iPhone-16-Pro; xcrun simctl install "$UDID" "$APP"; xcrun simctl ui "$UDID" content_size accessibility-extra-large; main "$OUT/xxl_text"; xcrun simctl ui "$UDID" content_size large
-    stamp languages; mkdir -p "$OUT/languages"; for l in en de fr es lv pl; do for s in gallery paywall; do shot "$OUT/languages/${l}_$s.png" $s 22 -AppleLanguages "($l)"; done; done
+    if has variants; then stamp small; newsim small iPhone-SE-3rd-generation iPhone-16e; xcrun simctl install "$UDID" "$APP"; main "$OUT/small"
+    stamp xxl; newsim xxl iPhone-17-Pro iPhone-16-Pro; xcrun simctl install "$UDID" "$APP"; xcrun simctl ui "$UDID" content_size accessibility-extra-large; main "$OUT/xxl_text"; xcrun simctl ui "$UDID" content_size large; fi
+    if has languages; then stamp languages; newsim lang iPhone-17-Pro iPhone-16-Pro; xcrun simctl install "$UDID" "$APP"; mkdir -p "$OUT/languages"; for l in en de fr es lv pl; do for s in gallery paywall; do shot "$OUT/languages/${l}_$s.png" $s 22 -AppleLanguages "($l)"; done; done; fi
   fi
   if has release; then stamp release; xcodebuild build "${XC[@]}" -configuration Release -destination "generic/platform=iOS" > "$OUT/release.txt" 2>&1 || RC=1
     grep -E "error:|\*\* BUILD" "$OUT/release.txt" | sort -u | tee "$OUT/release-summary.txt"; du -sm "$DERIVED_DATA/Build/Products/Release-iphoneos/Daubly.app" | tee -a "$OUT/release-summary.txt"; fi

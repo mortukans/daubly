@@ -80,6 +80,67 @@ final class FlowTests: XCTestCase {
             hint.tap()
         }
         XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))
+        keepPicture("hints_used_up")
+    }
+
+    /// A real painting in the real database, and the app killed without a warning.
+    @MainActor
+    func testPaintIsStillThereAfterKillingTheApp() {
+        let arguments = ["-skipOnboarding", "-forceFree", "-AppleLanguages", "(en)"]
+        var app = launch(arguments)
+        let picture: XCUIElement = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'picture_'")).firstMatch
+        XCTAssertTrue(picture.waitForExistence(timeout: 60))
+        picture.tap()
+        let start: XCUIElement = app.buttons["startPainting"]
+        XCTAssertTrue(start.waitForExistence(timeout: 20))
+        start.tap()
+        let tips: XCUIElement = app.buttons["closeTips"]
+        if tips.waitForExistence(timeout: 15) { tips.tap() }
+        let canvas: XCUIElement = app.descendants(matching: .any)["canvas"].firstMatch
+        XCTAssertTrue(canvas.waitForExistence(timeout: 20))
+        for y in [0.25, 0.35, 0.45, 0.55] {
+            canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: y)).press(forDuration: 0.12, thenDragTo: canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: y)))
+        }
+        // The last strokes are written three seconds later at the latest.
+        Thread.sleep(forTimeInterval: 5)
+        let selected = NSPredicate(format: "identifier BEGINSWITH 'pot_' AND isSelected == true")
+        let pot: XCUIElement = app.descendants(matching: .any).matching(selected).firstMatch
+        let name: String = pot.identifier, left: String = pot.value as? String ?? "", percent: String = app.staticTexts["percent"].label
+        XCTAssertNotEqual(percent, "0%")
+        app.terminate()
+        app = launch(arguments)
+        let card: XCUIElement = app.descendants(matching: .any)["painting"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 60))
+        card.tap()
+        let again: XCUIElement = app.descendants(matching: .any).matching(selected).firstMatch
+        XCTAssertTrue(again.waitForExistence(timeout: 30))
+        keepPicture("easel_after_kill")
+        XCTAssertEqual(again.identifier, name)
+        XCTAssertEqual(again.value as? String ?? "", left)
+        XCTAssertEqual(app.staticTexts["percent"].label, percent)
+    }
+
+    /// iOS stops the encoder of an app in the background. The film has to be there anyway, and a refused photo permission needs an explanation.
+    @MainActor
+    func testTimeLapseAfterLeavingTheAppAndWithoutPhotoPermission() {
+        let app = launch(["-demoData", "-skipOnboarding", "-forceFree", "-AppleLanguages", "(en)", "-screen", "finished"])
+        let film: XCUIElement = app.buttons["timelapse"]
+        XCTAssertTrue(film.waitForExistence(timeout: 60))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: film)
+        XCTAssertEqual(XCTWaiter().wait(for: [ready], timeout: 30), .completed)
+        film.tap()
+        Thread.sleep(forTimeInterval: 2)
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 8)
+        app.activate()
+        let save: XCUIElement = app.buttons["Save to Photos"]
+        XCTAssertTrue(save.waitForExistence(timeout: 300))
+        save.tap()
+        let refuse: XCUIElement = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons.matching(NSPredicate(format: "label BEGINSWITH 'Don'")).firstMatch
+        XCTAssertTrue(refuse.waitForExistence(timeout: 20))
+        refuse.tap()
+        XCTAssertTrue(app.staticTexts["Allow Daubly to add photos in the Settings app."].waitForExistence(timeout: 20))
+        keepPicture("timelapse_without_permission")
     }
 
     @MainActor

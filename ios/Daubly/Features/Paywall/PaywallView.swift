@@ -7,6 +7,7 @@ struct PaywallView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(Store.self) private var store
     @State private var plan: Plan = .yearly
     @State private var isBuying = false
@@ -166,12 +167,15 @@ struct PaywallView: View {
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 10) {
+            // Long words stay on one line, a little smaller where they have to. Very large text wraps instead.
+            HStack(spacing: typeSize.isAccessibilitySize ? 10 : 0) {
                 Button("Restore") { restore() }
                 Button("Terms") { openURL(AppConfig.termsURL) }
                 Button("Privacy") { openURL(AppConfig.privacyURL) }
             }
             .buttonStyle(QuietButtonStyle())
+            .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+            .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.75)
         }
         .frame(maxWidth: .infinity)
     }

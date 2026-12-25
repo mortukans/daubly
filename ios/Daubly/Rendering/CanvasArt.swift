@@ -52,11 +52,16 @@ final class CanvasArt: @unchecked Sendable {
 
     func color(of region: Int) -> CGColor { colors[Int(canvas.regionColors[region])] }
 
-    /// One path for all unpainted regions of a colour. Used for the pulse.
-    func openPath(color: Int, progress: PaintProgress) -> CGPath {
+    /// All unpainted regions of a colour. They get the pulse.
+    func openRegions(color: Int, progress: PaintProgress) -> [Int] {
+        guard canvas.regionsByColor.indices.contains(color) else { return [] }
+        return canvas.regionsByColor[color].filter { !progress.isPainted[$0] }
+    }
+
+    /// One path for several regions.
+    func path(of regions: [Int]) -> CGPath {
         let path = CGMutablePath()
-        guard canvas.regionsByColor.indices.contains(color) else { return path }
-        for region in canvas.regionsByColor[color] where !progress.isPainted[region] { path.addPath(regionPaths[region]) }
+        for region in regions { path.addPath(regionPaths[region]) }
         return path
     }
 

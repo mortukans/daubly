@@ -17,6 +17,15 @@ final class PulseLayer: CALayer {
     @available(*, unavailable)
     required init?(coder: NSCoder) { nil }
 
+    /// The same glow for another part of the canvas.
+    func replace(path: CGPath?) {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        tint.path = path
+        if ghost.fillColor != nil { ghost.path = path }
+        CATransaction.commit()
+    }
+
     func show(path: CGPath?, color: CGColor?, pattern: UIImage?, reduceMotion: Bool) {
         CATransaction.begin()
         CATransaction.setDisableActions(true)

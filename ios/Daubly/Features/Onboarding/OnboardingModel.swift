@@ -71,10 +71,10 @@ final class OnboardingModel {
 
     private func refreshPulse() {
         guard step == .paint, let art, let progress else {
-            view?.setPulse(path: nil, color: nil, pattern: nil, reduceMotion: true)
+            view?.setPulse(regions: [], color: nil, pattern: nil, reduceMotion: true)
             return
         }
-        view?.setPulse(path: art.openPath(color: color, progress: progress), color: art.colors[color], pattern: nil, reduceMotion: reduceMotion)
+        view?.setPulse(regions: art.openRegions(color: color, progress: progress), color: art.colors[color], pattern: nil, reduceMotion: reduceMotion)
     }
 
     private func handle(_ event: EaselTouchRecognizer.Event) {

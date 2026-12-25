@@ -97,9 +97,9 @@ final class EaselModel {
     }
 
     private func refreshPulse() {
-        let path: CGPath? = progress.isDone(color: selected) ? nil : art.openPath(color: selected, progress: progress)
+        let open: [Int] = art.openRegions(color: selected, progress: progress)
         let pattern: UIImage? = helperPatterns ? UIImage(named: "helper_\(selected % 8 + 1)")?.withTintColor(UIColor(red: 0.09, green: 0.1, blue: 0.17, alpha: 1)) : nil
-        view?.setPulse(path: path, color: art.colors[selected], pattern: pattern, reduceMotion: reduceMotion)
+        view?.setPulse(regions: open, color: art.colors[selected], pattern: pattern, reduceMotion: reduceMotion)
     }
 
     // MARK: Touches
@@ -132,7 +132,7 @@ final class EaselModel {
     private func stroke(from: CGPoint, to: CGPoint, zoom: CGFloat) {
         let radius: Double = Double(Self.strokeRadius / zoom)
         let regions: [Int] = HitTester.stroke(from: Point(from), to: Point(to), radius: radius, color: selected, canvas: art.canvas, progress: progress)
-        // One new glow for all of them: its path is rebuilt from every open region of the color.
+        // One new glow for all of them: its path is rebuilt from every open region of the color on screen.
         for region in regions { paint(region, from: to, updatesPulse: false) }
         if !regions.isEmpty { refreshPulse() }
     }

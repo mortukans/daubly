@@ -29,6 +29,9 @@ final class SurfaceRenderer: @unchecked Sendable {
     /// Requests that were overtaken by a newer one are skipped.
     private let lock = NSLock()
     private var newestRequest = 0
+    /// Fresh paint that waits while an earlier batch is drawn. Main thread only.
+    private var waiting: [(regions: [Int], completion: (SurfaceImage?) -> Void)] = []
+    private var isAdding = false
 
     init(art: CanvasArt, painted: [Bool], look: SurfacePainter.Look) {
         self.art = art
@@ -100,7 +103,26 @@ final class SurfaceRenderer: @unchecked Sendable {
     // MARK: Changes
 
     /// Paints regions into both bitmaps. The completion gets the new sharp picture on the main queue, or nil when nothing sharp exists yet.
+    /// Every new picture is a copy of the whole sharp bitmap, up to 24 MB. A quick stroke finishes dozens of regions at nearly
+    /// the same moment, so everything that arrives while one picture is made shares the next one. Call on the main thread.
     func add(_ regions: [Int], completion: @escaping (SurfaceImage?) -> Void) {
+        waiting.append((regions: regions, completion: completion))
+        if !isAdding { addWaiting() }
+    }
+
+    private func addWaiting() {
+        guard !waiting.isEmpty else { return }
+        let batch = waiting
+        waiting = []
+        isAdding = true
+        draw(batch.flatMap { $0.regions }) { [weak self] picture in
+            for item in batch { item.completion(picture) }
+            self?.isAdding = false
+            self?.addWaiting()
+        }
+    }
+
+    private func draw(_ regions: [Int], completion: @escaping (SurfaceImage?) -> Void) {
         queue.async { [self] in
             for region in regions { painted[region] = true }
             for region in regions {
@@ -113,8 +135,10 @@ final class SurfaceRenderer: @unchecked Sendable {
         }
     }
 
-    /// Takes regions off again and redraws what lies below.
+    /// Takes regions off again and redraws what lies below. Call on the main thread.
     func remove(_ regions: [Int], completion: @escaping (SurfaceImage?) -> Void) {
+        // Paint that is still waiting was there first.
+        addWaiting()
         queue.async { [self] in
             for region in regions { painted[region] = false }
             for region in regions {

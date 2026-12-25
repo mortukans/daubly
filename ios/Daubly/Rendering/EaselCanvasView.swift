@@ -42,6 +42,11 @@ final class EaselCanvasView: UIView, UIScrollViewDelegate, UIGestureRecognizerDe
     /// The look has changed since the last drawing was asked for.
     private var isLookOutdated = false
     private var lastBounds: CGSize = .zero
+    /// Regions of the chosen colour that are still open, and the part of the picture in which they glow.
+    private var pulsing: [Int] = []
+    private var pulseRect: CGRect = .null
+    /// In picture pixels, while the whole picture is visible.
+    private static let shadow = (radius: CGFloat(22), offset: CGFloat(16))
     /// Regions with paint that is still flowing. Undo takes a region out again, and its paint never reaches the bitmaps.
     private var flowing: [Int: FlowLayer] = [:]
     private var wet: Set<Int> = []
@@ -84,8 +89,8 @@ final class EaselCanvasView: UIView, UIScrollViewDelegate, UIGestureRecognizerDe
         content.layer.backgroundColor = SurfacePainter.paper
         content.layer.shadowColor = UIColor(red: 0.08, green: 0.12, blue: 0.3, alpha: 1).cgColor
         content.layer.shadowOpacity = 0.22
-        content.layer.shadowRadius = 22
-        content.layer.shadowOffset = CGSize(width: 0, height: 16)
+        content.layer.shadowRadius = Self.shadow.radius
+        content.layer.shadowOffset = CGSize(width: 0, height: Self.shadow.offset)
         content.layer.shadowPath = CGPath(rect: content.bounds, transform: nil)
         scrollView.addSubview(content)
 
@@ -157,7 +162,19 @@ final class EaselCanvasView: UIView, UIScrollViewDelegate, UIGestureRecognizerDe
             centre()
             if wasFitted { scrollView.contentOffset = CGPoint(x: -scrollView.contentInset.left, y: -scrollView.contentInset.top) }
         }
+        updateShadow()
+        updatePulse()
         requestSharp()
+    }
+
+    /// The shadow keeps the size it has on the screen. Growing with the zoom it would be blurred over more than 250 pixels
+    /// at 12x, in every single frame, although hardly any of it is visible.
+    private func updateShadow() {
+        let share: CGFloat = min(1, scrollView.minimumZoomScale / zoom)
+        withoutAnimation {
+            content.layer.shadowRadius = Self.shadow.radius * share
+            content.layer.shadowOffset = CGSize(width: 0, height: Self.shadow.offset * share)
+        }
     }
 
     private var fitScale: CGFloat {
@@ -224,10 +241,13 @@ final class EaselCanvasView: UIView, UIScrollViewDelegate, UIGestureRecognizerDe
     func scrollViewDidZoom(_ scrollView: UIScrollView) {
         centre()
         updateHintWidth()
+        updateShadow()
+        updatePulse()
         onZoom?(zoom / max(0.01, scrollView.minimumZoomScale))
     }
 
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        updatePulse()
         // While moving, new parts are drawn as soon as the sharp picture no longer covers the screen.
         if !scrollView.isZooming && !sharpRect.insetBy(dx: -1, dy: -1).contains(visibleRect) { requestSharp() }
     }
@@ -288,6 +308,7 @@ final class EaselCanvasView: UIView, UIScrollViewDelegate, UIGestureRecognizerDe
             sharpLayer.frame = picture.rect
         }
         sharpRect = picture.rect
+        updatePulse(mayShrink: true)
     }
 
     func setLook(_ look: SurfacePainter.Look) {
@@ -359,10 +380,39 @@ final class EaselCanvasView: UIView, UIScrollViewDelegate, UIGestureRecognizerDe
 
     // MARK: Guides
 
-    func setPulse(path: CGPath?, color: CGColor?, pattern: UIImage?, reduceMotion: Bool) {
+    func setPulse(regions: [Int], color: CGColor?, pattern: UIImage?, reduceMotion: Bool) {
         brush.color = color
         brush.isStill = reduceMotion
-        pulse.show(path: path, color: color, pattern: pattern, reduceMotion: reduceMotion)
+        pulsing = regions
+        if pulseRect.isNull { pulseRect = wantedPulseRect }
+        pulse.show(path: pulsePath, color: color, pattern: pattern, reduceMotion: reduceMotion)
+    }
+
+    /// What is on screen and half a screen around it. Everything as long as nothing has been laid out.
+    private var wantedPulseRect: CGRect {
+        guard hasFitted, !visibleRect.isNull else { return content.bounds }
+        return visibleRect.insetBy(dx: -visibleRect.width / 2, dy: -visibleRect.height / 2)
+    }
+
+    /// Regions that glow right now. The others are far away from the screen.
+    var glowing: [Int] { pulsing.filter { art.regionBoxes[$0].intersects(pulseRect) } }
+
+    private var pulsePath: CGPath? {
+        // Nil only when the colour is done. An empty path keeps the breath going until an open region comes near.
+        pulsing.isEmpty ? nil : art.path(of: glowing)
+    }
+
+    /// The glow is drawn again in every frame. Zoomed in, a path over the whole canvas would be a hundred times larger than the
+    /// screen, so it only holds what is near. Follows the movement in large steps.
+    /// - Parameter mayShrink: only at rest, otherwise the glow would disappear at the edges while the canvas is still zooming in.
+    private func updatePulse(mayShrink: Bool = false) {
+        guard hasFitted, !visibleRect.isNull else { return }
+        let isTooSmall: Bool = !pulseRect.insetBy(dx: -1, dy: -1).contains(visibleRect)
+        // Four times the screen is what a new one has.
+        let isTooLarge: Bool = pulseRect.width * pulseRect.height > 9 * visibleRect.width * visibleRect.height
+        guard isTooSmall || (mayShrink && isTooLarge) else { return }
+        pulseRect = wantedPulseRect
+        pulse.replace(path: pulsePath)
     }
 
     /// A cobalt ring that closes in on a region.
